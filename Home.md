@@ -18,7 +18,7 @@ Main Features
 
 -   Very fast compilation: 1 million lines by 2-3 seconds on modern computer
 
--   Code inlining through colon (LD A,C:INC A:PUSH AF:IFDEF FX:LD A,D:ENDIF…)
+-   Code inlining through colon (`LD A,C:INC A:PUSH AF:IFDEF FX:LD A,D:ENDIF…`)
 
 -   Structures to define data structures in memory more easily (use STRUCT pseudo-op)
 
@@ -36,7 +36,7 @@ Main Features
 
 -   Defines and array of defines
 
--   Fake instructions as LD HL,DE (LD H,D:LD L,E) and more
+-   Fake instructions as `LD HL,DE` (`LD H,D:LD L,E`) and more
 
 -   Source and binary file inclusion
 
