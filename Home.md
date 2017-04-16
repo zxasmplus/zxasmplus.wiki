@@ -380,7 +380,7 @@ This version only accepts Z80 mnemonics. There are some additions to what I thin
 -   and all other commands support this.
 
 ```asm
-        LD A,B,B,D,D,H 
+        LD A,B,B,D,D,H
        /* this is:
          LD A,B
          LD B,D
@@ -559,7 +559,7 @@ Of course the Z80 is only an 8 bit CPU, but sometimes `ld hl,de` would be nice. 
       ldi (iy+nn),e
       ldi (iy+nn),h
       ldi (iy+nn),l
-       
+
       ldd (bc),a
       ldd (de),a
       ldd (hl),a
@@ -693,115 +693,143 @@ Simple example of usage
 Almost complete list
 --------------------
 
-.&lt;expression&gt; &lt;code&gt;  
-Repeat &lt;code&gt; &lt;expression&gt; once. Doesn't work in the beginning of line.
+`.<expression> <code>`  
+Repeat &lt;code&gt; &lt;expression&gt; times. Doesn't work in the beginning of line.
 
+```asm
      .3        INC A    ;will be compiled to INC A:INC A:INC A
-    len        EQU 10 
+    len        EQU 10
      .(12-len) BYTE 0   ;will be compiled to BYTE 0,0
+```
 
-ABYTE &lt;offset&gt; &lt;bytes&gt;  
+`ABYTE <offset> <bytes>`  
 Defines a byte or a string of bytes. The offset is added to each of the following bytes.
 
+```asm
         ABYTE 2 4,9    ; Same as BYTE 6,11
         ABYTE 3 "ABC"  ; Same as BYTE "DEF"
+```
 
-ABYTEC &lt;offset&gt; &lt;bytes&gt;  
+`ABYTEC <offset> <bytes>`  
 Defines a byte or a string of bytes, where the last byte of the string will have bit 7 set. The offset is added to each of the following bytes.
+
+```asm
 
         ABYTEC 0 "KIP"        ; Same as BYTE "KI",'P'|128
         ABYTEC 1 "ABC",0,"DE" ; Same as BYTE "BC",'D'|128,1,'E','F'|128
+```
 
-ABYTEZ &lt;offset&gt; &lt;bytes&gt;  
+`ABYTEZ <offset> <bytes>`  
 Defines a byte or a string of bytes, followed by a zero. The offset is added to each of the following bytes.
 
-        ABYTEZ 0 "KIP"        ; Same as BYTE "KIP",0
+```asm
 
-ALIGN &lt;2,4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384 or 32768&gt;, &lt;byte&gt;  
+        ABYTEZ 0 "KIP"        ; Same as BYTE "KIP",0
+```
+
+`ALIGN <2,4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384 or 32768>, <byte>`  
 Align fills zero or more byte with &lt;byte&gt; until the new address modulo &lt;expression&gt; equals zero.
 
+```asm
         ALIGN         ; => ALIGN 4 - simply align by 4
         ALIGN 2       ; by 2
         ALIGN 2,0       ; + fills memory by zero
+```
 
-ASSERT &lt;expression&gt;  
-An 'assertion failed' error is issued if the expression evaluates to zero.
+`ASSERT <expression>`  
+An "assertion failed" error is issued if the expression evaluates to zero.
 
+```asm
     STACKPOINTER=0D500H
         ASSERT END_OF_PROGRAM < STACKPOINTER
     END_OF_PROGRAM
         END
+```
 
-BINARY &lt;filename&gt;\[,offset\[,length\]\]  
-Synonym of [INCBIN](#po_incbin).
+`BINARY <filename>[,offset[,length]]`  
+Synonym of [`INCBIN`](#po_incbin).
 
-BLOCK &lt;length&gt;\[,&lt;fill byte&gt;\]  
+`BLOCK <length>[,<fill byte>]`  
 Defines space. Has to be followed by the number of byte to reserve, optionally followed by the value to fill these bytes with.
 
+```asm
         BLOCK 500     ; define a block of 500 bytes of zero
         BLOCK 500,0   ; define a block of 500 bytes of zero
         BLOCK 400,-1  ; define a block of 400 bytes of 255
+```
 
-BYTE &lt;bytes&gt;  
-Defines a byte or a string of bytes. Each value should be between -129 and 256.
+`BYTE <bytes>`  
+Defines a byte or a string of bytes. Each value should be between `-129` and `256`.
 
+```asm
         BYTE 0x56
         BYTE 1,-78,'@'
         BYTE "Format C:? ",0h
+```
 
-DB  
-Synonym of [BYTE](#po_byte).
+`DB`  
+Synonym of [`BYTE`](#po_byte).
 
-DC  
-Same as [BYTE](#po_byte), but every last character of a string will have bit 7 set.
+`DC`  
+Same as [`BYTE`](#po_byte), but every last character of a string will have bit `7` set.
 
+```asm
         DC "kip" ; same as BYTE "ki",'p'|128
+```
 
-DD  
-Synonym of [DWORD](#po_dword).
+`DD`  
+Synonym of [`DWORD`](#po_dword).
 
-DEFARRAY &lt;id&gt; &lt;replacements&gt;  
-Array of DEFINEs
+`DEFARRAY <id> <replacements>`  
+Array of `DEFINE`s
 
+```asm
         DEFARRAY myarray 10*20,"A",20,</D,40>,50,70
     CNT DEFL 0 ;or CNT=0
         DUP 6
         DISPLAY myarray[CNT]
     CNT DEFL CNT+1 ;or CNT=CNT+1
         EDUP
+```
 
-DEPHASE  
-Synonym of [ENT](#po_ent).
+`DEPHASE`  
+Synonym of [`ENT`](#po_ent).
 
-DEFB  
-Synonym of [BYTE](#po_byte).
+`DEFB`  
+Synonym of [`BYTE`](#po_byte).
 
-DEFD  
-Synonym of [DWORD](#po_dword).
+`DEFD`  
+Synonym of [`DWORD`](#po_dword).
 
-DEFDEVICE &lt;deviceid&gt;  
-Sorry, not available yet. If you want to see new device in SjASMPlus, please, [write us](#feedback).
+`DEFDEVICE <deviceid>`  
+Sorry, not available yet. If you want to see new device in SjASMPlus, please,
+[write us](#feedback).
 
-DEFINE &lt;id&gt; &lt;replacement&gt;  
-The identifier &lt;id&gt; will be replaced with the &lt;replacement&gt;. The replacement could be omitted, in such case it is still possible to check if the identifier was defined with IFDEF or IFNDEF.
+`DEFINE <id> <replacement>`  
+The identifier &lt;id&gt; will be replaced with the &lt;replacement&gt;.
+The replacement could be omitted, in such case it is still possible to check
+if the identifier was defined with `IFDEF` or `IFNDEF`.
 
+```asm
         DEFINE str_honderd "Honderd"
         BYTE str_honderd,0             ; BYTE "Honderd",0
+```
 
-DEFM  
-Synonym of [BYTE](#po_byte).
+`DEFM`  
+Synonym of [`BYTE`](#po_byte).
 
-DEFS  
-Synonym of [BLOCK](#po_block).
+`DEFS`  
+Synonym of [`BLOCK`](#po_block).
 
-DEFW  
-Synonym of [WORD](#po_word).
+`DEFW`  
+Synonym of [`WORD`](#po_word).
 
-DEVICE &lt;deviceid&gt;  
+`DEVICE <deviceid>`  
 Enables [real device emulation mode](#s_realdevice) by it identifier.
 
 Predefined devices' identifiers list:
 
+```asm
      NONE ; off real device emulation mode
      ZXSPECTRUM48 ; ZX-Spectrum 48
      ZXSPECTRUM128 ; ZX-Spectrum 128
@@ -812,10 +840,15 @@ Predefined devices' identifiers list:
        DEVICE NONE
      ;enable:
        DEVICE ZXSPECTRUM128
+```
 
-DISP &lt;address&gt;  
-Set the address in which the part of code should work. [PHASE](#po_phase) and [TEXTAREA](#po_textarea) are synonyms of DISP. [ENT](#po_ent) is restore current address. [UNPHASE](#po_unphase), [DEPHASE](#po_dephase) and [ENDT](#po_endt) are synonyms of [ENT](#po_ent)
+`DISP <address>`  
+Set the address in which the part of code should work.
+[`PHASE`](#po_phase) and [`TEXTAREA`](#po_textarea) are synonyms of `DISP`.
+[`ENT`](#po_ent) is restore current address. [`UNPHASE`](#po_unphase),
+[`DEPHASE`](#po_dephase) and [`ENDT`](#po_endt) are synonyms of [`ENT`](#po_ent)
 
+```asm
     SCREEN EQU $4000
         ORG $8000
         LD HL,BEGIN
@@ -832,16 +865,19 @@ Set the address in which the part of code should work. [PHASE](#po_phase) and [T
         RET
            ENT
     ENDOFPROG
+```
 
-DISPLAY &lt;bytes&gt;  
+`DISPLAY <bytes>`  
 *This pseudo-op comes from ZX-Spectrum assembler ALASM.*
 
-Out to console a string of bytes. Each value should be between -129 and 256. Keys /D, /H and /A set format of output of numbers:
+Out to console a string of bytes. Each value should be between `-129` and `256`.
+Keys `/D`, `/H` and `/A` set format of output of numbers:
 
     /D - out only in Decimal
     /H - out only in Hexadecimal
     /A - out both in Hexadecimal and Decimal
 
+```asm
         ORG 100h
     TESTLABEL:
         ;...some code...
@@ -853,16 +889,18 @@ Out to console a string of bytes. Each value should be between -129 and 256. Key
     > --the some program-- by me
     > TESTLABEL address is:0x100,257
     */
+```
 
-DM  
-Synonym of [BYTE](#po_byte).
+`DM`  
+Synonym of [`BYTE`](#po_byte).
 
-DS  
-Synonym of [BLOCK](#po_block).
+`DS`  
+Synonym of [`BLOCK`](#po_block).
 
-DUP &lt;count&gt;  
-DUP specifies the number of times to generate the statements inside the macro. DUP can be used in macro's.
+`DUP <count>`  
+`DUP` specifies the number of times to generate the statements inside the macro. `DUP` can be used in macros.
 
+```asm
         DUP 3
         NOP
         EDUP
@@ -871,49 +909,57 @@ DUP specifies the number of times to generate the statements inside the macro. D
         NOP
         NOP
     */
+```
 
-DW  
-Synonym of [WORD](#po_word).
+`DW`  
+Synonym of [`WORD`](#po_word).
 
-DWORD  
-Defines a so called doubleword. Values should be between -2147483649 and 4294967296.
+`DWORD`  
+Defines a so called doubleword. Values should be between `-2147483649` and `4294967296`.
 
+```asm
         DWORD 4000h,0d000h
         DWORD 4
+```
 
-DZ  
-Same as [BYTE](#po_byte), but an extra zero will be added at the end.
+`DZ`  
+Same as [`BYTE`](#po_byte), but an extra zero will be added at the end.
 
+```asm
         DZ 1      ; same as BYTE 1,0
         DZ "kip"  ; same as BYTE "kip",0
+```
 
-EMPTYTRD &lt;filenameoftrdimage&gt;  
+`EMPTYTRD <filenameoftrdimage>`  
 *Useful only for ZX-Spectrum users*
 
-Create the empty TRD image for emulators of ZX-Spectrum. See example of [SAVETRD](#po_savetrd).
+Create the empty TRD image for emulators of ZX-Spectrum. See example of [`SAVETRD`](#po_savetrd).
 
-ENCODING &lt;encoding&gt;  
+`ENCODING <encoding>`  
 *Useful only for non English users*
 
 Set the current encoding, i.e. if you set "DOS", SjASMPlus will automatically convert strings from ANSI to DOS-866. Encoding may be "DOS"(DOS-866) or "WIN"(ANSI/Win-1251). Default is "WIN".
 
+```asm
         ENCODING "WIN"
         DB "тексттекст" ;will be тексттекст
         ENCODING "DOS"
         DB "тексттекст" ;will be вҐЄбввҐЄбв
+```
 
-END  
-The assembler will stop at this point. The pseudo-op doesn't work in the beginning of line(with and without key --dirbol).
+`END`  
+The assembler will stop at this point. The pseudo-op doesn't work in the beginning of line(with and without key `--dirbol`).
 
-ENDLUA  
-See [LUA](#po_lua) for more information.
+`ENDLUA`  
+See [`LUA`](#po_lua) for more information.
 
-ENDMOD  
-Synonym of [ENDMODULE](#po_endmodule).
+`ENDMOD`  
+Synonym of [`ENDMODULE`](#po_endmodule).
 
-ENDMODULE  
-To indicate the end of a module (see [MODULE](#po_module)), and use the previous modulename.
+`ENDMODULE`  
+To indicate the end of a module (see [`MODULE`](#po_module)), and use the previous module name.
 
+```asm
         MODULE M1
     A                 ; M1.A
         MODULE M2
@@ -921,27 +967,32 @@ To indicate the end of a module (see [MODULE](#po_module)), and use the previous
         ENDMODULE
     B                 ; M1.B
         ENDMODULE
+```
 
-ENDT  
-Synonym of [ENT](#po_ent).
+`ENDT`  
+Synonym of [`ENT`](#po_ent).
 
-ENT  
-Restore current address. See [DISP](#po_disp) for more information.
+`ENT`  
+Restore current address. See [`DISP`](#po_disp) for more information.
 
-EQU  
-To give a label a value other than the current program counter. '=' can be used instead of 'EQU'. The label should not already exist.
+`EQU`  
+To give a label a value other than the current program counter. `=` can be used instead of `EQU`. The label should not already exist.
 
+```asm
     Label EQU 3
     Kip=3
+```
 
-EXPORT label  
-The named label will be written to the export-file, in the form 'label: EQU value'. This way the export-file can be included in other sources.
+`EXPORT label`  
+The named label will be written to the export-file, in the form `label: EQU value`. This way the export-file can be included in other sources.
 
+```asm
     DRIE=3
         EXPORT DRIE
+```
 
-FIELD  
-To give a label the value of the current map counter. Afterwards the map counter is increment by the given amount. '\#' May be used instead of 'FIELD'. With map and field it is possible to create structure-like data structures. With '\#\#' it is possible to align the map counter.
+`FIELD`  
+To give a label the value of the current map counter. Afterwards the map counter is increment by the given amount. '\#' May be used instead of `FIELD`. With map and field it is possible to create structure-like data structures. With '\#\#' it is possible to align the map counter.
 
         MAP 8
     Label # 2     ; Label=8
@@ -951,58 +1002,70 @@ To give a label the value of the current map counter. Afterwards the map counter
          ##       ; align map address (align 4 is default)
     Kop3  # 6     ; Kop3=16
 
-FPOS &lt;position&gt;  
-The FPOS directive makes it possible to set the file position to anywhere in the output file.
+`FPOS <position>`  
+The `FPOS` directive makes it possible to set the file position to anywhere in the output file.
 
-In combination with [OUTPUT](#po_output) “&lt;filename&gt;”,r it is possible to update existing files.
+In combination with [`OUTPUT`](#po_output) “&lt;filename&gt;”,r it is possible to update existing files.
 
+```asm
     ; This example will result in a file with a length of one byte:
         BYTE 0
         FPOS 0
         BYTE 1
         END
+```
 
-INCBIN &lt;filename&gt;\[,offset\[,length\]\]  
-To include a binary file into the outputfile. The offset and length are optional.
+`INCBIN <filename>[,offset[,length]]`  
+To include a binary file into the output file. The offset and length are optional.
 
+```asm
         INCBIN "gfx.scc",7        ; include gfx.scc, skip first 7 bytes
         INCBIN "rantab.com",3,256 ; include 256 bytes from offset 3
         INCBIN gfx.scc ,7         ; note the space between the filename and the ',7' here :)
+```
 
-INCHOB &lt;filename&gt;\[,offset\[,length\]\]  
+`INCHOB <filename>[,offset[,length]]`  
 To include a data from a hobeta file into the outputfile. The offset and length are optional.
 
+```asm
         INCHOB "gfx.$c",7        ; include gfx.scc, skip first 7 bytes
         INCHOB "sprs.$c",3,256   ; include 256 bytes from offset 3
         INCHOB gfx.$c ,7        ; note the space between the filename and the ',7' here :)
+```
 
-INCLUDE &lt;filename&gt;  
-To include another sourcefile into the current. Sourcefiles can be nested 20 levels deep. If the file cannot be found in the current directory (the current directory is the directory the current file comes from) the file will be searched for in the directories specified at the commandline. When angle brackets are used, the commandline directories are searched before the current directory.
+`INCLUDE <filename>`  
+To include another source file into the current. Source files can be nested 20 levels deep. If the file cannot be found in the current directory (the current directory is the directory the current file comes from) the file will be searched for in the directories specified at the command line. When angle brackets are used, the command line directories are searched before the current directory.
 
+```asm
         INCLUDE <VDP.I>
         INCLUDE MORE.I
         INCLUDE "MORE.I"
+```
 
-INCLUDELUA &lt;filename&gt;  
+`INCLUDELUA <filename>`  
 To include another LUA script in first pass(!). If the file cannot be found in the current directory (the current directory is the directory the current file comes from) the file will be searched for in the directories specified at the commandline. When angle brackets are used, the commandline directories are searched before the current directory.
 
+```asm
         INCLUDELUA <mylibrary1.lua>
         INCLUDELUA mylibrary2.lua
         INCLUDELUA "library_for_zx.lua"
+```
 
-INCTRD &lt;filenameoftrdimage&gt;,&lt;filenameintrdimage&gt;\[,offset\[,length\]\]  
-To include a file from a TRD image into the outputfile. The offset and length are optional.
+`INCTRD <filenameoftrdimage>,<filenameintrdimage>[,offset[,length]]`  
+To include a file from a TRD image into the output file. The offset and length are optional.
 
+```asm
         INCTRD "test.trd","mygfx.C" ; include mygfx.C from test.trd
         INCTRD "test.trd","mygfx.C",12 ; include mygfx.C from test.trd, skip first 12 bytes
+```
 
-INSERT &lt;filename&gt;\[,offset\[,length\]\]  
-INSERT is a synonym of [INCBIN](#po_incbin). See above.
+`INSERT <filename>[,offset[,length]]`  
+`INSERT` is a synonym of [`INCBIN`](#po_incbin). See above.
 
-LABELSLIST &lt;filename&gt;  
+`LABELSLIST <filename>`  
 *Useful only for ZX-Spectrum Emulator UNREALSPECCY.*
 
-*Work only in real device emulation mode. See [DEVICE](#po_device).*
+*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
 
 Save labels list in format:
 
@@ -1010,18 +1073,21 @@ Save labels list in format:
 
 ,where NN is number of page of RAM
 
+```asm
         LABELSLIST "x:/somepath/user.l"
+```
 
-LUA \[pass\]  
-Using pseudo-ops LUA and ENDLUA you can insert Lua scripts. See more in the chapter "[Lua scripting](#c_lua_scripting)".
+`LUA [pass]`  
+Using pseudo-ops `LUA` and `ENDLUA` you can insert Lua scripts. See more in the chapter "[Lua scripting](#lua-scripting)".
 
-Parameter is optional. It may be:
+The parameter is optional. It may be:
 
     PASS1  -  interpret Lua script in first pass only.
     PASS2  -  interpret Lua script in second pass only.
     PASS3  -  interpret Lua script in third pass only. By default.
     ALLPASS  -  interpret Lua script in all passes. It is need, if you generate some Z80 code.
 
+```asm
         LUA
     -- some comments
             print "Hi, man! This is Lua!"
@@ -1031,18 +1097,22 @@ Parameter is optional. It may be:
             _pl("LABEL LD A,10")
             _pc("RET")
         ENDLUA
+```
 
-MAP &lt;address&gt;  
-Set the map counter to the specified value. See [FIELD](#po_field) for an example.
+`MAP <address>`  
+Set the map counter to the specified value. See [`FIELD`](#po_field) for an example.
 
+```asm
         MAP 5
+```
 
-MEMORYMAP  
+`MEMORYMAP`  
 Not available yet.
 
-MODULE &lt;name&gt;  
+`MODULE <name>`  
 Labels are to be unique only in the current module. Also note the use of '@' to suppress all this label-processing. (The '@' is NOT part of the label name though!)
 
+```asm
         MODULE xxx
     Kip                ; label xxx.Kip
         CALL Kip         ; call xxx.Kip
@@ -1058,10 +1128,12 @@ Labels are to be unique only in the current module. Also note the use of '@' to 
 
         MODULE           ; no modulename
     Kip                ; label Kip
+```
 
-ORG &lt;address&gt;  
+`ORG <address>`  
 Set the program counter to a specific address.
 
+```asm
         ORG 100h ; or 0x100, or $100, or #100
 
         ; useful macro that padding code
@@ -1084,12 +1156,14 @@ Set the program counter to a specific address.
              ENDIF
              ORG addr
         ENDM
+```
 
-OUTPUT “&lt;filename&gt;”,mode  
+`OUTPUT "<filename>",mode`  
 With OUTPUT it is possible to create multiple files from one source. All following instructions will be assembled to this file.
 
-There are three possible output modes: truncate (overwrite existing files, this is the default), rewind (open and execute FPOS 0) and append (open and leave the file pointer at the end of the file).
+There are three possible output modes: truncate (overwrite existing files, this is the default), rewind (open and execute `FPOS 0`) and append (open and leave the file pointer at the end of the file).
 
+```asm
     OUTPUT “<filename>”,t  ; truncate (default)
     OUTPUT “<filename>”,r  ; rewind
     OUTPUT “<filename>”,a  ; append
@@ -1104,10 +1178,11 @@ There are three possible output modes: truncate (overwrite existing files, this 
         INCLUDE main.asm
         ORG 8000H
         INCLUDE data.asm
+```
 
-This will create two files: loader.com and bigfile.dat.
+This will create two files: `loader.com` and `bigfile.dat`.
 
-When SjASMPlus is invoked without specifying an output file, there is still one created even when no bytes are output to it. So when the above file is called bigfile.asm, and assembled with the following line:
+When SjASMPlus is invoked without specifying an output file, there is still one created even when no bytes are output to it. So when the above file is called `bigfile.asm`, and assembled with the following line:
 
     sjasmplus bigfile.asm
 
@@ -1117,90 +1192,107 @@ The following files are created:
     Loader.com
     Bigfile.dat
 
-PAGE &lt;number&gt;  
-*Work only in real device emulation mode. See [DEVICE](#po_device).*
+`PAGE <number>`  
+*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
 
 Set the current memory page to current slot.
 
-        PAGE 7 ;set 7 page
-        SAVEBIN "ram7.bin",$C000,$4000 ;- save $4000 begin from $C000 of RAM to file
+```asm
+        PAGE 7 ; set page 7
+        SAVEBIN "ram7.bin",$C000,$4000 ; save $4000 begin from $C000 of RAM to file
+```
 
-PHASE  
-Synonym of [DISP](#po_disp).
+`PHASE`  
+Synonym of [`DISP`](#po_disp).
 
-REPT &lt;count&gt;  
-Synonym of [DUP](#po_dup).
+`REPT <count>`  
+Synonym of [`DUP`](#po_dup).
 
-SAVEBIN &lt;filename&gt;,&lt;startadress&gt;,&lt;lengthofcode&gt;  
-*Work only in real device emulation mode. See [DEVICE](#po_device).*
+`SAVEBIN <filename>,<startadress>,<lengthofcode>`  
+*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
 
-Save the block of RAM.
+Save a block of RAM.
 
+```asm
         PAGE 7 ;set 7 page to current slot
         SAVEBIN "ram7.bin",$C000,$4000 ;- save 4000h begin from C000h of RAM to file
         SAVEBIN "ram2.bin",$8000,$3000 ;- save 3000h begin from 8000h of RAM to file
+```
 
-SAVEHOB &lt;filename&gt;,&lt;filename\_in\_trdos&gt;,&lt;startadress&gt;,&lt;lengthofcode&gt;  
-*Work only in real device emulation mode. See [DEVICE](#po_device).*
+`SAVEHOB <filename>,<filename_in_trdos>,<startadress>,<lengthofcode>`  
+*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
 
-Save the block of RAM in Hobeta format.
+Save a block of RAM in [Hobeta format](http://speccy.info/Hobeta).
 
-        PAGE 7 ;set 7 page to current slot
+```asm
+        PAGE 7 ; set page 7 to current slot
         SAVEHOB "ram7.$c","myfile1.C",$C000,$4000 ;- save 4000h begin from C000h of RAM to file
         SAVEHOB "ram2.$c","myfile2.C",$8000,$3000 ;- save 3000h begin from 8000h of RAM to file
+```
 
-SAVESNA &lt;filename&gt;,&lt;startadressofprogram&gt;  
-*Work only in real device emulation mode. See [DEVICE](#po_device).*
+`SAVESNA <filename>,<startadressofprogram>`  
+*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
 
-Save the snapshot for emulators of ZX-Spectrum.
+Save a snapshot for ZX-Spectrum emulators.
 
+```asm
         DEVICE ZXSPECTRUM128
         ORG $8000
     START  .... ;something code
         RET
         SAVESNA "game.sna",START ;save snapshot to file game.sna. Start address is START ($8000)
+```
 
-SAVETAP &lt;filename&gt;,&lt;startadressofprogram&gt;  
-*Work only in real device emulation mode. See [DEVICE](#po_device).*
+`SAVETAP <filename>,<startadressofprogram>`  
+*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
 
-Save the tape file for emulators of ZX-Spectrum. Generated tape file supports ZX-Spectrum clones with extended RAM such as ATM Turbo 512, etc.
+Save a tape file for ZX-Spectrum emulators. Generated tape file supports ZX-Spectrum clones with extended RAM such as ATM Turbo 512, etc.
 
+```asm
         DEVICE ZXSPECTRUM48
         ORG $8000
     START  .... ;something code
         RET
         SAVETAP "game.tap",START ;save tape file to file game.tap. Start address is START ($8000)
+```
 
-SAVETRD &lt;filenameoftrdimage&gt;,&lt;filename\_in\_trdos&gt;,&lt;startadress&gt;,&lt;lengthofcode&gt;  
-*Work only in real device emulation mode. See [DEVICE](#po_device).*
+`SAVETRD <filenameoftrdimage>,<filename_in_trdos>,<startadress>,<lengthofcode>`  
+*Work only in real device emulation mode. See [`DEVICE`](#po_device).*
 
-Save the snapshot for emulators of ZX-Spectrum
+Save a snapshot for ZX-Spectrum emulators.
 
+```asm
         EMPTYTRD "test.trd" ;create empty TRD image
         PAGE 7 ;set 7 page to current slot
         SAVETRD "test.trd","myfile1.C",$C000,$4000 ;- save 4000h begin from C000h of RAM to file to TRD image
         SAVETRD "test.trd","myfile2.C",$8000,$3000 ;- save 3000h begin from 8000h of RAM to file to TRD image
+```
 
-SHELLEXEC &lt;filename&gt;\[, &lt;parameters&gt;\]  
+`SHELLEXEC <filename>[, <parameters>]`  
 Execute external program &lt;filename&gt; using optional command line &lt;parameters&gt;.
 
+```asm
         OUTPUT "mybin.bin"
         ;some code
         IF ((_ERRORS = 0) + (_WARNINGS = 0))
             SHELLEXEC "x:/mydeveloping/bin2tap.exe mybin.bin mytap.tap"
            ; or SHELLEXEC "x:/mydeveloping/bin2tap.exe","mybin.bin mytap.tap"
         ENDIF
+```
 
-SIZE &lt;filesize in bytes&gt;  
-If the resulting file is less than the given length, as many bytes are added as necessary. See [OUTPUT](#po_output) for more.
+`SIZE <filesize in bytes>`  
+If the resulting file is less than the given length, as many bytes are added as necessary. See [`OUTPUT`](#po_output) for more.
 
+```asm
         SIZE 32768       ; make sure file will be 32K
+```
 
-SLOT &lt;number&gt;  
-*Work only in real device emulation mode. See [DEVICE](#po_device).*
+`SLOT <number>`  
+*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
 
-Set current slot. Slot's defined by MEMORYMAP pseudo-op. Use pseudo-op [PAGE](#po_page) to change page in the current slot.
+Set current slot. Slots are defined by `MEMORYMAP` pseudo-op. Use pseudo-op [`PAGE`](#po_page) to change page in the current slot.
 
+```asm
         DEVICE ZXSPECTRUM128
         SLOT 3 ;from 0C000h to 0FFFFh
         PAGE 1 ;set page 1 to slot 3
@@ -1209,13 +1301,15 @@ Set current slot. Slot's defined by MEMORYMAP pseudo-op. Use pseudo-op [PAGE](#p
         PAGE 2
         INCBIN "somegfx.bin"
         ;....
+```
 
-TEXTAREA &lt;address&gt;  
-Synonym of [DISP](#po_disp).
+`TEXTAREA <address>`  
+Synonym of [`DISP`](#po_disp).
 
-UNDEFINE &lt;id&gt;  
-Removes the identifier defined by [DEFINE](#po_define)
+`UNDEFINE <id>`  
+Removes the identifier defined by [`DEFINE`](#po_define)
 
+```asm
         DEFINE Release 1
 
         IFDEF Release
@@ -1237,15 +1331,18 @@ Removes the identifier defined by [DEFINE](#po_define)
         IFNDEF _SJASMPLUS
           DISPLAY "It's not the sjasmplus??"
         ENDIF
+```
 
-UNPHASE  
-Synonym of [ENT](#po_ent).
+`UNPHASE`  
+Synonym of [`ENT`](#po_ent).
 
-WORD &lt;words&gt;  
-Defines a word. Values should be between -32787 and 65536.
+`WORD <words>`  
+Defines a word. Values should be between `-32787` and `65536`.
 
+```asm
         WORD 4000h,0d000h
         WORD 4,"HA"
+```
 
 Conditional assembly
 --------------------
@@ -1315,7 +1412,7 @@ The condition is true if there is an label used somewhere in the code. You can c
         IFUSED ; sjasmplus will use name of previous label, i.e. LABEL5
 
         ENDIF
-        
+
 
 IFNUSED &lt;label&gt;  
 The condition is true if there is an label *not* used somewhere in the code.
@@ -1451,7 +1548,7 @@ It is possible to nest structures, and give new defaults for the BYTE and WORD m
 Examples
 --------
 
-        STRUCT SCOLOR 
+        STRUCT SCOLOR
     RED BYTE 4
     GREEN   BYTE 5
     BLUE    BYTE 6
@@ -1459,7 +1556,7 @@ Examples
 
 This is identical to:
 
-    SCOLOR      EQU 3 ; lenght 
+    SCOLOR      EQU 3 ; lenght
     SCOLOR.RED  EQU 0 ; offset
     SCOLOR.GREEN    EQU 1 ; offset
     SCOLOR.BLUE EQU 2 ; offset
@@ -1767,10 +1864,10 @@ Example
                  local fp
                  fp = assert(io.open(fname, "wb"))
                  for i = 16384, 32767, 4 do
-                     assert(fp:write( string.pack("bbbb", 
-                                    sj.get_byte(i), 
-                                    sj.get_byte(i+1), 
-                                    sj.get_byte(i+2), 
+                     assert(fp:write( string.pack("bbbb",
+                                    sj.get_byte(i),
+                                    sj.get_byte(i+1),
+                                    sj.get_byte(i+2),
                                     sj.get_byte(i+3)) ))
                  end
                  assert(fp:flush())
@@ -1805,11 +1902,11 @@ Example
 
     -- Before using you must create empty file "build.txt"!
         increase_build("build.txt")
-        
+
     -- Creates define "TIME" with current time
         sj.insert_define("TIME", '"' .. os.date("%Y-%m-%d %H:%M:%S") .. '"')
         ENDLUA
-        
+
     ; print to console our time and build number
         DISPLAY "Build time: ", TIME
         DISPLAY "Build number: ", /D, BUILD
