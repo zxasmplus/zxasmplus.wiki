@@ -147,8 +147,9 @@ All fields are optional. Lines without label should start with whitespace. Opera
 
           Operator Operand:Operator Operand:Operator Operand... Comment
 
-Comments should start with ';' or '//'. Comment blocks start with '/\*' and end with '\*/'.
+Comments should start with `;` or `//`. Comment blocks start with `/*` and end with `*/`.
 
+```asm
     ; comment
     // comment
      ld /* comment */ a,80
@@ -158,6 +159,7 @@ Comments should start with ';' or '//'. Comment blocks start with '/\*' and end 
      ld /*
      but this won't be ld a,3!
      */ a,3
+```
 
 Labels
 ======
