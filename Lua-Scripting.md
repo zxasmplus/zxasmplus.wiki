@@ -1,15 +1,12 @@
-Lua scripting
-=============
+# Lua scripting
 
-Why?
-----
+## Why?
 
 The embedded Lua scripting engine allows users to extend SjASMPlus' functionality.
 
-How to use?
------------
+## Usage
 
-Use [LUA](#po_lua) and [ENDLUA](#po_endlua) pseudo-ops to insert Lua code inline.
+Use [LUA](#lua-pass) and [ENDLUA](#endlua) pseudo-ops to insert Lua code inline.
 
 ```asm
         LUA
@@ -17,10 +14,15 @@ Use [LUA](#po_lua) and [ENDLUA](#po_endlua) pseudo-ops to insert Lua code inline
         ENDLUA
 ```
 
-More details:  
+To include another LUA script in the first pass(!) use:
 
-`LUA [pass]`  
-Using pseudo-ops `LUA` and `ENDLUA` you can insert Lua scripts.
+[`INCLUDELUA <filename>`](#includelua-filename)
+
+## Details on the available assembler directives
+
+### `LUA [pass]`
+### `ENDLUA`
+Using pseudo-ops `LUA` and `ENDLUA` you can insert Lua scripts inline.
 
 The parameter is optional. It may be:
 
@@ -44,7 +46,7 @@ The parameter is optional. It may be:
 
 To include another LUA script in the first pass(!) use:
 
-`INCLUDELUA <filename>`  
+### `INCLUDELUA <filename>`  
 If the file cannot be found in the current directory (the current directory is
 the directory the current file comes from) the file will be searched for in the
 directories specified at the command line. When angle brackets are used, the
@@ -56,7 +58,7 @@ command line directories are searched before the current directory.
         INCLUDELUA "library_for_zx.lua"
 ```
 
-SjASMPlus bound functions
+SjASMPlus-bound Lua functions
 --------------------------
 
 From Lua you can control some variables and use functions of the compiler. Complete list:
@@ -150,8 +152,7 @@ Save block of memory to TRD image file. *Work only in real device emulation mode
 \[void\] zx.save\_snapshot\_sna("filename.sna", startaddressofprogram)  
 Save snapshot of memory in SNA format. *Work only in real device emulation mode and only for ZXSPECTRUM48 and ZXSPECTRUM128..*
 
-Third-party embedded library(ies)
----------------------------------
+## Third-party embedded library(-ies)
 
 *lpack.c*
 
@@ -226,22 +227,22 @@ big endian
 =  
 native endian
 
-Example
--------
+## Example
 
+```asm
         LUA PASS1
            v = 1
         ENDLUA
 
         LUA PASS2
            print (v)
-    -- out to console: 1
+    -- console output: 1
            v++
         ENDLUA
 
         LUA PASS3
            print (v)
-    -- out to console: 2
+    -- console output: 2
         ENDLUA
 
         LUA ALLPASS
@@ -306,3 +307,4 @@ Example
     ; print to console our time and build number
         DISPLAY "Build time: ", TIME
         DISPLAY "Build number: ", /D, BUILD
+```
