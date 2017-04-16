@@ -684,9 +684,11 @@ Pseudo-ops (aka Pseudo-instructions, Directives etc)
 Simple example of usage
 -----------------------
 
-         .SOMEPSEUDOOP ;or 
-         SOMEPSEUDOOP  ;or
+```asm
+         .SOMEPSEUDOOP ; or
+         SOMEPSEUDOOP  ; or
          somepseudoop
+```
 
 Almost complete list
 --------------------
