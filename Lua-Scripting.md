@@ -4,7 +4,7 @@ Lua scripting
 Why?
 ----
 
-Why is scripting engine as Lua embedded to the compiler? Answer is simple: It need to add extra features by users. And to whole other Lua is enough small, fast and powerful scripting engine.
+The embedded Lua scripting engine allows users to extend SjASMPlus' functionality.
 
 How to use?
 -----------
