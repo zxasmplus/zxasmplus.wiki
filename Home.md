@@ -1378,6 +1378,7 @@ Macros
 
 The MACRO pseudo-op defines a macro. It should be followed by the name of the macro, optionally followed by the parameters. The following lines will be stored as the macro-body until an ENDM pseudo-op is encountered. Macro's have to be defined before their use.
 
+```asm
       MACRO ADD_HL_A
         ADD A,L
         JR NC,.hup
@@ -1385,6 +1386,7 @@ The MACRO pseudo-op defines a macro. It should be followed by the name of the ma
     .hup
         LD L,A
       ENDM
+```
 
 Labels in a macro starting with a dot are local to each macro expansion.
 
