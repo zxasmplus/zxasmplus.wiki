@@ -368,7 +368,7 @@ This version only accepts Z80 mnemonics. There are some additions to what I thin
         SET 4,(IX+4),C ; (aka LD C,SET 4,(IX+4)) is LD C,(IX+4) / SET 4,C / LD (IX+4),C
         RRC (IY),A     ; (aka LD A,RRC (IY+0))   is LD A,(IY)   / RRC A   / LD (IY),A
 ```
--   PUSH and POP can take register lists:
+-   `PUSH` and `POP` can take register lists:
 
 ```asm
         PUSH AF,BC  ; push af / push bc
