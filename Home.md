@@ -630,23 +630,17 @@ In this mode the compiler compiling program to virtual memory (as at MSX's WB-AS
 
 Predefined devices:
 
-`NONE`
-Disable real device emulation mode. By default.
+`NONE` - Disable real device emulation mode. By default.
 
-`ZXSPECTRUM48`  
-Has 4 slots (0-3) with size 4000h, 4 pages (0-3) with size 4000h. Slot 3 (it from 0C000h) enables to current by default.
+`ZXSPECTRUM48` - Has 4 slots (0-3) with size 4000h, 4 pages (0-3) with size 4000h. Slot 3 (it from 0C000h) enables to current by default.
 
-`ZXSPECTRUM128`
-Has 8 RAM pages (0-7) with size 4000h.
+`ZXSPECTRUM128` - Has 8 RAM pages (0-7) with size 4000h.
 
-`ZXSPECTRUM256`
-Same as Russian clone Scorpion 256. Has 16 RAM pages (0-15) with size 4000h.
+`ZXSPECTRUM256` - Same as Russian clone Scorpion 256. Has 16 RAM pages (0-15) with size 4000h.
 
-`ZXSPECTRUM512`
-Same as Russian clones ATM Turbo 512 and Pentagon 512. Has 32 RAM pages (0-31) with size 4000h.
+`ZXSPECTRUM512` - Same as Russian clones ATM Turbo 512 and Pentagon 512. Has 32 RAM pages (0-31) with size 4000h.
 
-`ZXSPECTRUM1024`
-Same as Russian clones ATM Turbo 2 and Pentagon 1024 SL. Has 64 RAM pages (0-63) with size 4000h.
+`ZXSPECTRUM1024` - Same as Russian clones ATM Turbo 2 and Pentagon 1024 SL. Has 64 RAM pages (0-63) with size 4000h.
 
 If you want to see other devices you must write to us. See [Feedback](#feedback) chapter.
 
