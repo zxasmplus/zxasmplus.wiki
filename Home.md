@@ -694,7 +694,7 @@ Almost complete list
 --------------------
 
 `.<expression> <code>`  
-Repeat &lt;code&gt; &lt;expression&gt; times. Doesn't work in the beginning of line.
+Repeat &lt;`code`&gt; &lt;`expression`&gt; times. Doesn't work in the beginning of line.
 
 ```asm
      .3        INC A    ;will be compiled to INC A:INC A:INC A
@@ -711,7 +711,7 @@ Defines a byte or a string of bytes. The offset is added to each of the followin
 ```
 
 `ABYTEC <offset> <bytes>`  
-Defines a byte or a string of bytes, where the last byte of the string will have bit 7 set. The offset is added to each of the following bytes.
+Defines a byte or a string of bytes, where the last byte of the string will have bit `7` set. The offset is added to each of the following bytes.
 
 ```asm
 
@@ -728,7 +728,7 @@ Defines a byte or a string of bytes, followed by a zero. The offset is added to 
 ```
 
 `ALIGN <2,4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384 or 32768>, <byte>`  
-Align fills zero or more byte with &lt;byte&gt; until the new address modulo &lt;expression&gt; equals zero.
+Align fills zero or more byte with &lt;`byte`&gt; until the new address modulo &lt;`expression`&gt; equals zero.
 
 ```asm
         ALIGN         ; => ALIGN 4 - simply align by 4
@@ -802,11 +802,11 @@ Synonym of [`BYTE`](#po_byte).
 Synonym of [`DWORD`](#po_dword).
 
 `DEFDEVICE <deviceid>`  
-Sorry, not available yet. If you want to see new device in SjASMPlus, please,
+Sorry, not available yet. If you want to see a new device in SjASMPlus, please
 [write us](#feedback).
 
 `DEFINE <id> <replacement>`  
-The identifier &lt;id&gt; will be replaced with the &lt;replacement&gt;.
+The identifier &lt;`id`&gt; will be replaced with the &lt;`replacement`&gt;.
 The replacement could be omitted, in such case it is still possible to check
 if the identifier was defined with `IFDEF` or `IFNDEF`.
 
@@ -992,7 +992,8 @@ The named label will be written to the export-file, in the form `label: EQU valu
 ```
 
 `FIELD`  
-To give a label the value of the current map counter. Afterwards the map counter is increment by the given amount. '\#' May be used instead of `FIELD`. With map and field it is possible to create structure-like data structures. With '\#\#' it is possible to align the map counter.
+To give a label the value of the current map counter. Afterwards the map counter is increment by the given amount.  
+`#` may be used instead of `FIELD`. With map and field it is possible to create structure-like data structures. With `##` it is possible to align the map counter.
 
         MAP 8
     Label # 2     ; Label=8
@@ -1005,7 +1006,7 @@ To give a label the value of the current map counter. Afterwards the map counter
 `FPOS <position>`  
 The `FPOS` directive makes it possible to set the file position to anywhere in the output file.
 
-In combination with [`OUTPUT`](#po_output) “&lt;filename&gt;”,r it is possible to update existing files.
+In combination with `[OUTPUT](#po_output) "<filename>",r` it is possible to update existing files.
 
 ```asm
     ; This example will result in a file with a length of one byte:
@@ -1021,7 +1022,8 @@ To include a binary file into the output file. The offset and length are optiona
 ```asm
         INCBIN "gfx.scc",7        ; include gfx.scc, skip first 7 bytes
         INCBIN "rantab.com",3,256 ; include 256 bytes from offset 3
-        INCBIN gfx.scc ,7         ; note the space between the filename and the ',7' here :)
+        INCBIN gfx.scc ,7         ; note the space between the filename
+                                  ; and the ',7' here :)
 ```
 
 `INCHOB <filename>[,offset[,length]]`  
@@ -1030,7 +1032,8 @@ To include a data from a hobeta file into the outputfile. The offset and length 
 ```asm
         INCHOB "gfx.$c",7        ; include gfx.scc, skip first 7 bytes
         INCHOB "sprs.$c",3,256   ; include 256 bytes from offset 3
-        INCHOB gfx.$c ,7        ; note the space between the filename and the ',7' here :)
+        INCHOB gfx.$c ,7         ; note the space between the filename
+                                 ; and the ',7' here :)
 ```
 
 `INCLUDE <filename>`  
@@ -1056,7 +1059,8 @@ To include a file from a TRD image into the output file. The offset and length a
 
 ```asm
         INCTRD "test.trd","mygfx.C" ; include mygfx.C from test.trd
-        INCTRD "test.trd","mygfx.C",12 ; include mygfx.C from test.trd, skip first 12 bytes
+        INCTRD "test.trd","mygfx.C",12 ; include mygfx.C from test.trd,
+                                       ; skip first 12 bytes
 ```
 
 `INSERT <filename>[,offset[,length]]`  
@@ -1067,30 +1071,32 @@ To include a file from a TRD image into the output file. The offset and length a
 
 *Works only in real device emulation mode. See [`DEVICE`](#po_device).*
 
-Save labels list in format:
+Save labels list in the following format:
 
     NN:ADDRESS LABELNAME
 
-,where NN is number of page of RAM
+, where NN denotes RAM page numbers.
 
 ```asm
         LABELSLIST "x:/somepath/user.l"
 ```
 
 `LUA [pass]`  
-Using pseudo-ops `LUA` and `ENDLUA` you can insert Lua scripts. See more in the chapter "[Lua scripting](#lua-scripting)".
+Using pseudo-ops `LUA` and `ENDLUA` you can insert Lua scripts.
+See more in the chapter "[Lua scripting](#lua-scripting)".
 
 The parameter is optional. It may be:
 
     PASS1  -  interpret Lua script in first pass only.
     PASS2  -  interpret Lua script in second pass only.
     PASS3  -  interpret Lua script in third pass only. By default.
-    ALLPASS  -  interpret Lua script in all passes. It is need, if you generate some Z80 code.
+    ALLPASS  -  interpret Lua script in all passes.
+                Needed if you generate Z80 code from Lua.
 
 ```asm
         LUA
     -- some comments
-            print "Hi, man! This is Lua!"
+            print "Hi there! This is Lua!"
         ENDLUA
     ; some code now:
         LUA ALLPASS
@@ -1110,7 +1116,7 @@ Set the map counter to the specified value. See [`FIELD`](#po_field) for an exam
 Not available yet.
 
 `MODULE <name>`  
-Labels are to be unique only in the current module. Also note the use of '@' to suppress all this label-processing. (The '@' is NOT part of the label name though!)
+Labels are to be unique only in the current module. Also note the use of `@` to suppress all this label-processing. (The `@` is NOT part of the label name though!)
 
 ```asm
         MODULE xxx
@@ -1226,8 +1232,12 @@ Save a block of RAM in [Hobeta format](http://speccy.info/Hobeta).
 
 ```asm
         PAGE 7 ; set page 7 to current slot
-        SAVEHOB "ram7.$c","myfile1.C",$C000,$4000 ;- save 4000h begin from C000h of RAM to file
-        SAVEHOB "ram2.$c","myfile2.C",$8000,$3000 ;- save 3000h begin from 8000h of RAM to file
+
+        ; Save 4000h bytes starting from C000h
+        SAVEHOB "ram7.$c","myfile1.C",$C000,$4000
+
+        ; Save 3000h bytes starting from 8000h
+        SAVEHOB "ram2.$c","myfile2.C",$8000,$3000
 ```
 
 `SAVESNA <filename>,<startadressofprogram>`  
@@ -1238,9 +1248,10 @@ Save a snapshot for ZX-Spectrum emulators.
 ```asm
         DEVICE ZXSPECTRUM128
         ORG $8000
-    START  .... ;something code
+    START  .... ; some code
         RET
-        SAVESNA "game.sna",START ;save snapshot to file game.sna. Start address is START ($8000)
+        SAVESNA "game.sna",START ; Save snapshot to file game.sna
+                                 ; Start address is START ($8000)
 ```
 
 `SAVETAP <filename>,<startadressofprogram>`  
@@ -1251,9 +1262,10 @@ Save a tape file for ZX-Spectrum emulators. Generated tape file supports ZX-Spec
 ```asm
         DEVICE ZXSPECTRUM48
         ORG $8000
-    START  .... ;something code
+    START  .... ; some code
         RET
-        SAVETAP "game.tap",START ;save tape file to file game.tap. Start address is START ($8000)
+        SAVETAP "game.tap",START ; Save tape file to file game.tap
+                                 ; Start address is START ($8000)
 ```
 
 `SAVETRD <filenameoftrdimage>,<filename_in_trdos>,<startadress>,<lengthofcode>`  
@@ -1264,8 +1276,12 @@ Save a snapshot for ZX-Spectrum emulators.
 ```asm
         EMPTYTRD "test.trd" ;create empty TRD image
         PAGE 7 ;set 7 page to current slot
-        SAVETRD "test.trd","myfile1.C",$C000,$4000 ;- save 4000h begin from C000h of RAM to file to TRD image
-        SAVETRD "test.trd","myfile2.C",$8000,$3000 ;- save 3000h begin from 8000h of RAM to file to TRD image
+
+        ; Save 4000h bytes starting from C000h to a file in a TRD image
+        SAVETRD "test.trd","myfile1.C",$C000,$4000
+
+        ; Save 3000h bytes starting from 8000h to a file in a TRD image
+        SAVETRD "test.trd","myfile2.C",$8000,$3000
 ```
 
 `SHELLEXEC <filename>[, <parameters>]`  
@@ -1284,7 +1300,7 @@ Execute external program &lt;filename&gt; using optional command line &lt;parame
 If the resulting file is less than the given length, as many bytes are added as necessary. See [`OUTPUT`](#po_output) for more.
 
 ```asm
-        SIZE 32768       ; make sure file will be 32K
+        SIZE 32768       ; make sure the file will be 32K
 ```
 
 `SLOT <number>`  
@@ -1294,20 +1310,20 @@ Set current slot. Slots are defined by `MEMORYMAP` pseudo-op. Use pseudo-op [`PA
 
 ```asm
         DEVICE ZXSPECTRUM128
-        SLOT 3 ;from 0C000h to 0FFFFh
-        PAGE 1 ;set page 1 to slot 3
+        SLOT 3 ; from 0C000h to 0FFFFh
+        PAGE 1 ; set page 1 to slot 3
         ORG 0C000h
-        ;your program here
+        ; your program here
         PAGE 2
         INCBIN "somegfx.bin"
-        ;....
+        ; ....
 ```
 
 `TEXTAREA <address>`  
 Synonym of [`DISP`](#po_disp).
 
 `UNDEFINE <id>`  
-Removes the identifier defined by [`DEFINE`](#po_define)
+Removes an identifier defined by [`DEFINE`](#po_define)
 
 ```asm
         DEFINE Release 1
@@ -1319,17 +1335,17 @@ Removes the identifier defined by [`DEFINE`](#po_define)
         UNDEFINE Release
 
         IFNDEF Release
-          DISPLAY "It's works!"
+          DISPLAY "It works!"
         ENDIF
 
         IFDEF _SJASMPLUS
-          DISPLAY "Yes, it's the sjasmplus!"
+          DISPLAY "Yes, it's sjasmplus!"
         ENDIF
 
         UNDEFINE *  ; undefine all identifiers
 
         IFNDEF _SJASMPLUS
-          DISPLAY "It's not the sjasmplus??"
+          DISPLAY "It's not sjasmplus??"
         ENDIF
 ```
 
