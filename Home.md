@@ -347,38 +347,37 @@ Assembly language
 
 This version only accepts Z80 mnemonics. There are some additions to what I think is standard Z80:
 
--   '\[' and '\]' can be used in stead of '(' and ')' for indirections. So LD A,\[HL\] is the same as LD A,(HL).
+-   `[` and `]` can be used in stead of `(` and `)` for indirections. So `LD A,[HL]` is the same as `LD A,(HL)`.
 
--   IN F,(C) and OUT (C),0 and SLL/SLI can be used.
+-   `IN F,(C)` and `OUT (C),0` and `SLL`/`SLI` can be used.
 
--   IXL (or LX, XL), IYL (or LY, YL), IXH (or HX, XH) and IYH (or HY, YH) registers are supported.
+-   `IXL` (or `LX`, `XL`), `IYL` (or `LY`, `YL`), `IXH` (or `HX`, `XH`) and `IYH` (or `HY`, `YH`) registers are supported.
 
--   Can write code throught colon: ORG 100h:LD A,10:LD B,10:SUB B:RET:IFDEF AA:.....
+-   Can write code throught colon: `ORG 100h:LD A,10:LD B,10:SUB B:RET:IFDEF AA:....`.
 
--   JP HL, JP IX and JP IY may be used instead of JP (HL), etc.
+-   `JP HL`, `JP IX` and `JP IY` may be used instead of `JP (HL)`, etc.
 
--   EX AF,AF or EX AF or EXA may be used instead of EX AF,AF'.
+-   `EX AF,AF` or `EX AF` or `EXA` may be used instead of `EX AF,AF'`.
 
--   R800's MULUB and MULUW are recognised (but won't work on Z80, of course:)
+-   R800's `MULUB` and `MULUW` are recognized (but won't work on Z80, of course:)
 
--   RLC, RRC, RL, RR, SLA, SRA, SLL (SLI), RES, SET undocumented instructions added.
+-   `RLC`, `RRC`, `RL`, `RR`, `SLA`, `SRA`, `SLL` (`SLI`), `RES`, `SET` undocumented instructions added.
 
 <!-- -->
-
+```asm
         SET 4,(IX+4),C ; (aka LD C,SET 4,(IX+4)) is LD C,(IX+4) / SET 4,C / LD (IX+4),C
         RRC (IY),A     ; (aka LD A,RRC (IY+0))   is LD A,(IY)   / RRC A   / LD (IY),A
-
+```
 -   PUSH and POP can take register lists:
 
-<!-- -->
-
+```asm
         PUSH AF,BC  ; push af / push bc
         POP  AF,BC  ; pop  af / pop  bc
+```
 
 -   and all other commands support this.
 
-<!-- -->
-
+```asm
         LD A,B,B,D,D,H 
        /* this is:
          LD A,B
@@ -386,12 +385,14 @@ This version only accepts Z80 mnemonics. There are some additions to what I thin
          LD D,H
        */
        ;or you can write  LD A,B:LD B,D:LD D,H
+```
 
 Fake instructions
 -----------------
 
-Of course the Z80 is only an 8 bit cpu, but sometimes ld hl,de would be nice. SjASMPlus now 'fakes' some instructions like that. This improves the readability of the source, but it might not be the fastest way to get the result. Also possibly some 'new' load instructions do affect the flags in ways you wouldn't expect. Anyway, here's the list:
+Of course the Z80 is only an 8 bit CPU, but sometimes `ld hl,de` would be nice. SjASMPlus now 'fakes' some instructions like that. This improves the readability of the source, but it might not be the fastest way to get the result. Also possibly some 'new' load instructions do affect the flags in ways you wouldn't expect. Anyway, here's the list:
 
+```asm
       rl bc
       rl de
       rl hl
@@ -593,8 +594,9 @@ Of course the Z80 is only an 8 bit cpu, but sometimes ld hl,de would be nice. Sj
       sub hl,de
       sub hl,hl
       sub hl,sp
+```
 
-ldi increases the data pointer after the data access, so LDI A,(HL) is the same as LD A,(HL):INC HL. likewise, LDD A,(DE) is LD A,(DE):DEC DE.
+`ldi` increases the data pointer after the data access, so `LDI A,(HL)` is the same as `LD A,(HL):INC HL`. likewise, `LDD A,(DE)` is `LD A,(DE):DEC DE`.
 
 Real device emulation mode
 --------------------------
