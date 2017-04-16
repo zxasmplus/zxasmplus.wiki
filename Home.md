@@ -1373,7 +1373,7 @@ See [IF](#ca_if). If the condition is not true, the else-part is assembled.
 ENDIF  
 Every [IF](#ca_if) should be followed by an ENDIF.
 
-Macro's
+Macros
 -------
 
 The MACRO pseudo-op defines a macro. It should be followed by the name of the macro, optionally followed by the parameters. The following lines will be stored as the macro-body until an ENDM pseudo-op is encountered. Macro's have to be defined before their use.
@@ -1388,12 +1388,14 @@ The MACRO pseudo-op defines a macro. It should be followed by the name of the ma
 
 Labels in a macro starting with a dot are local to each macro expansion.
 
+```asm
       MACRO WAVEOUT reg, data
         LD A,reg
         OUT (7EH),A
         LD A,data
         OUT (7FH),A
       ENDM
+
     ; this macro will make
       WAVEOUT 2,17
     ; expand to:
@@ -1401,15 +1403,16 @@ Labels in a macro starting with a dot are local to each macro expansion.
       OUT (7EH),A
       LD A,17
       OUT (7FH),A
-
-        MACRO LOOP
-          IF $-.lus<127
-            DJNZ .lus
-          ELSE
-            DEC B
-            JP NZ,.lus
-          ENDIF
-        ENDM
+```
+```asm
+      MACRO LOOP
+        IF $-.lus<127
+          DJNZ .lus
+        ELSE
+          DEC B
+          JP NZ,.lus
+        ENDIF
+      ENDM
 
     Main
     .lus
@@ -1420,9 +1423,11 @@ Labels in a macro starting with a dot are local to each macro expansion.
     .lus                  ; Main.lus
         CALL DoALot
         DJNZ .lus         ; Main.lus
+```
 
 Angle brackets can be used when the arguments contain commas.
 
+```asm
         MACRO UseLess data
           DB data
         ENDM
@@ -1440,6 +1445,7 @@ Angle brackets can be used when the arguments contain commas.
         UseLess <"Kip!!",3>
     ; expands to:
         DB "Kip!",3
+```
 
 Structures
 ==========
