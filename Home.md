@@ -81,65 +81,7 @@ E-Mail: my@aprisobal.by
 What's new?
 -----------
 
-03.04.2008 - 1.07 Stable  
-    - Added new SAVETAP pseudo-op. It's support up to 1024kb ZX-Spectrum's RAM.
-    - Added new --nofakes commandline parameter.
-
-02.04.2008 - 1.07 RC7  
-    - Another fix of 48k SNA snapshots saving routine.
-    - Added new UNDEFINE pseudo-op.  
-    - Added new IFUSED/IFNUSED pseudo-ops for labels (such IFDEF for defines).
-    - Fixed labels list dump rountine (--lstlab command line parameter).
-
-27.03.2008 - 1.07 RC6  
-    - Applied bugfix patches for SAVEHOB/SAVETRD pseudo-ops by Breeze.
-    - Fixed memory leak in line parsing routine.
-    - Fixed 48k SNA snapshots saving routine.
-    - Added missing INF instruction.
-    - Fixed code parser's invalid addressing of temporary labels in macros.
-
-31.05.2007 - 1.07 RC5bf  
-    - Bugfix patches by Ric Hohne.
-    - Important bugfix of memory leak.
-    - Bugfix of strange crashes at several machines.
-    - Added yet another sample for built-in LUA engine. See end of this file.
-    - Added sources of CosmoCubes demo to the "examples" directory.
-
-13.05.2007 - 1.07 RC5  
-    - ALIGN has new optional parameter.
-    - Corrected bug of RAM sizing.
-    - Corrected bug of structures naming.
-
-02.12.2006 - 1.07 RC4bf  
-    - Corrected important bug in code generation functions of SjASMPlus.
-
-28.11.2006 - 1.07 RC4  
-    - Corrected bug with SAVEBIN, SAVETRD and possible SAVESNA.
-    - Add Makefile to build under Linux, FreeBSD etc.
-
-12.10.2006 - 1.07 RC3  
-    - SAVESNA can save 48kb snapshots
-    - Corrected DEFINE's bug.
-    - Corrected bug of incorrect line numbering.
-
-28.09.2006 - 1.07 RC2  
-    - SAVESNA works and with device ZXSPECTRUM48
-    - Added new device PENTAGON128
-    - In ZXSPECTRUM48 device and others attributes has black ink and white paper by default.
-
-23.09.2006 - 1.07 RC1bf  
-    - Corrected bug with _ERRORS and _WARNINGS constants
-    - Added error message, when SHELLEXEC program execution failed
-
-17.09.2006 - 1.07 RC1  
-    - 3-pass design 
-    - Built-in Lua scripting engine 
-    - Changed command line keys 
-    - Documentation converted to HTML. 
-    - Added new directives: DEVICE, SLOT, SHELLEXEC 
-    - Added predefined constanst: _SJASMPLUS=1, _ERRORS and other 
-    - Changed output log format. 
-    - And many many more.
+See [Change Log](https://github.com/mkoloberdin/sjasmplus/blob/master/ChangeLog.md).
 
 Old SjASMPlus 1.06 log was removed.
 
