@@ -951,7 +951,7 @@ Set the current encoding, i.e. if you set "DOS", SjASMPlus will automatically co
 The assembler will stop at this point. The pseudo-op doesn't work in the beginning of line(with and without key `--dirbol`).
 
 `ENDLUA`  
-See [`LUA`](#po_lua) for more information.
+See [[Lua scripting|lua-scripting]].
 
 `ENDMOD`  
 Synonym of [`ENDMODULE`](#po_endmodule).
@@ -1046,13 +1046,7 @@ To include another source file into the current. Source files can be nested 20 l
 ```
 
 `INCLUDELUA <filename>`  
-To include another LUA script in first pass(!). If the file cannot be found in the current directory (the current directory is the directory the current file comes from) the file will be searched for in the directories specified at the commandline. When angle brackets are used, the commandline directories are searched before the current directory.
-
-```asm
-        INCLUDELUA <mylibrary1.lua>
-        INCLUDELUA mylibrary2.lua
-        INCLUDELUA "library_for_zx.lua"
-```
+See [[Lua scripting|lua-scripting]].
 
 `INCTRD <filenameoftrdimage>,<filenameintrdimage>[,offset[,length]]`  
 To include a file from a TRD image into the output file. The offset and length are optional.
@@ -1082,28 +1076,7 @@ Save labels list in the following format:
 ```
 
 `LUA [pass]`  
-Using pseudo-ops `LUA` and `ENDLUA` you can insert Lua scripts.
-See more in the chapter "[[Lua scripting|lua-scripting]]".
-
-The parameter is optional. It may be:
-
-    PASS1  -  interpret Lua script in first pass only.
-    PASS2  -  interpret Lua script in second pass only.
-    PASS3  -  interpret Lua script in third pass only. By default.
-    ALLPASS  -  interpret Lua script in all passes.
-                Needed if you generate Z80 code from Lua.
-
-```asm
-        LUA
-    -- some comments
-            print "Hi there! This is Lua!"
-        ENDLUA
-    ; some code now:
-        LUA ALLPASS
-            _pl("LABEL LD A,10")
-            _pc("RET")
-        ENDLUA
-```
+See [[Lua scripting|lua-scripting]].
 
 `MAP <address>`  
 Set the map counter to the specified value. See [`FIELD`](#po_field) for an example.

@@ -9,13 +9,54 @@ Why is scripting engine as Lua embedded to the compiler? Answer is simple: It ne
 How to use?
 -----------
 
-You must use [LUA](#po_lua) and [ENDLUA](#po_endlua) pseudo-ops.
+Use [LUA](#po_lua) and [ENDLUA](#po_endlua) pseudo-ops to insert Lua code inline.
 
+```asm
         LUA
             print ("Hello World!")
         ENDLUA
+```
 
-SjASMPlus binded functions
+More details:  
+
+`LUA [pass]`  
+Using pseudo-ops `LUA` and `ENDLUA` you can insert Lua scripts.
+
+The parameter is optional. It may be:
+
+    PASS1  -  interpret Lua script in first pass only.
+    PASS2  -  interpret Lua script in second pass only.
+    PASS3  -  interpret Lua script in third pass only. By default.
+    ALLPASS  -  interpret Lua script in all passes.
+                Needed if you generate Z80 code from Lua.
+
+```asm
+        LUA
+    -- some comments
+            print "Hi there! This is Lua!"
+        ENDLUA
+    ; some code now:
+        LUA ALLPASS
+            _pl("LABEL LD A,10")
+            _pc("RET")
+        ENDLUA
+```
+
+To include another LUA script in the first pass(!) use:
+
+`INCLUDELUA <filename>`  
+If the file cannot be found in the current directory (the current directory is
+the directory the current file comes from) the file will be searched for in the
+directories specified at the command line. When angle brackets are used, the
+command line directories are searched before the current directory.
+
+```asm
+        INCLUDELUA <mylibrary1.lua>
+        INCLUDELUA mylibrary2.lua
+        INCLUDELUA "library_for_zx.lua"
+```
+
+SjASMPlus bound functions
 --------------------------
 
 From Lua you can control some variables and use functions of the compiler. Complete list:
