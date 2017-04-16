@@ -649,32 +649,34 @@ Predefined defines
 
 SjASMPlus has predefined [defines](#po_define).
 
-\_SJASMPLUS = 1  
+- `_SJASMPLUS = 1`
+```asm
        IFDEF _SJASMPLUS
          ;code for sjasmplus
        ELSE
          ;code for other compiler
        ENDIF
-
-\_VERSION = "version"  
+```
+- `_VERSION = "version"`
+```asm
        IF _VERSION = "1.07"
          ;code for 1.07
        ELSE
          ;code for other version
        ENDIF
-
-\_RELEASE = releasenumber  
+```
+- `_RELEASE = releasenumber`
+```asm
        IF _RELEASE = 1 ; 0 - is stable version
          ;code for Release Candidate 1
        ELSE
          ;code for other version
        ENDIF
+```
 
-\_ERRORS = &lt;number&gt;  
-Number of errors.
+- `_ERRORS = <number>` - Number of errors.
 
-\_WARNINGS = &lt;number&gt;  
-Number of warnings.
+- `_WARNINGS = <number>` - Number of warnings.
 
 Pseudo-ops (aka Pseudo-instructions, Directives etc)
 ====================================================
