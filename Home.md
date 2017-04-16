@@ -9,7 +9,7 @@ SjASMPlus licensed under BSD license.
 What is it?
 -----------
 
-SjASMPlus is Z80 Assembly Language Cross Compiler. It is available for Win32, DOS and FreeBSD(mainly 5.x) systems. It is based on SjASM source code by Sjoerd Mastijn (<http://xl2s.tk>)
+SjASMPlus is Z80 Assembly Language Cross Compiler. It is available for Linux/Unix/macOS and Windows systems. It is based on SjASM source code by Sjoerd Mastijn (<http://xl2s.tk>)
 
 Main Features
 -------------
