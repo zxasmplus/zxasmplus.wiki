@@ -1363,35 +1363,41 @@ Defines a word. Values should be between `-32787` and `65536`.
 Conditional assembly
 --------------------
 
-It may be useful to assemble a part or not based on a certain condition.
+It may be useful to assemble or not a block of code based on a certain condition.
 
-IF &lt;expression&gt;  
-If &lt;expression&gt; is non-zero the following lines are assembled until an ELSE or ENDIF.
+`IF <expression>`  
+If &lt;expression&gt; is non-zero the following lines are assembled until an `ELSE` or `ENDIF`.
 
-IFN &lt;expression&gt;  
-If &lt;expression&gt; is zero the following lines are assembled until an ELSE or ENDIF.
+`IFN <expression>`  
+If &lt;expression&gt; is zero the following lines are assembled until an `ELSE` or `ENDIF`.
 
-IFDEF &lt;id&gt;  
-The condition is true if there is an id defined. These are NOT labels.
+`IFDEF <id>`  
+The condition is true if there is an `id` defined. These are NOT labels.
 
+```asm
         IFDEF MSX_LEAN_AND_MEAN
             CALL InitOwnMM
         ELSE
             CALL InitDos2MemMan
         ENDIF
+```
 
-IFNDEF &lt;id&gt;  
+`IFNDEF <id>`  
 The condition is true if there isn't an id defined. These are NOT labels.
 
+```asm
     1   IN A,(0C4H)
         AND 2
         IFNDEF DEBUG
             JR NC,1B
         ENDIF
+```
 
-IFUSED &lt;label&gt;  
-The condition is true if there is an label used somewhere in the code. You can create libraries of useful functions using IFUSED pseudo-op
+`IFUSED <label>`  
+The condition is true if the specified label was used somewhere in the code.
+You can create libraries of useful functions using `IFUSED` pseudo-op:
 
+```asm
         OUTPUT "TEST.OUT"
 
         CALL LABEL3 ; LABEL3 - yes
@@ -1428,16 +1434,16 @@ The condition is true if there is an label used somewhere in the code. You can c
         IFUSED ; sjasmplus will use name of previous label, i.e. LABEL5
 
         ENDIF
+```
 
+`IFNUSED <label>`  
+The condition is true if the label was *not* used anywhere in the code.
 
-IFNUSED &lt;label&gt;  
-The condition is true if there is an label *not* used somewhere in the code.
-
-ELSE  
+`ELSE`  
 See [IF](#ca_if). If the condition is not true, the else-part is assembled.
 
-ENDIF  
-Every [IF](#ca_if) should be followed by an ENDIF.
+`ENDIF`  
+Every [IF](#ca_if) should be followed by an `ENDIF`.
 
 Macros
 -------
