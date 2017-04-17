@@ -278,7 +278,7 @@ Character constants are characters surrounded by single quotes. It is possible t
 
 Expressions are evaluated in 32 bits in this version of SjASMPlus.
 
-'$' represents the current program counter. '$$' represents the current page in the current slot in the [real device emulation mode](#s_realdevice).
+'$' represents the current program counter. '$$' represents the current page in the current slot in the [real device emulation mode](#real-device-emulation-mode).
 
 It is possible to use parenthesis '(' and ')' to override the precedence of the operators. The following operators may be used in expressions:
 
@@ -585,9 +585,9 @@ Of course the Z80 is only an 8 bit CPU, but sometimes `ld hl,de` would be nice. 
 
 #### Real device emulation mode
 
-To enable this mode you must use pseudo-op [`DEVICE`](#device).
+To enable this mode you must use pseudo-op [`DEVICE`](#device-deviceid).
 
-In this mode the compiler compiling program to virtual memory (as at MSX's WB-ASS2, ZX-Spectrum's GENS, ZEUS, ALASM etc). After this all you can use new pseudo-ops as [`SAVEBIN`, `SAVEHOB`, `SAVETRD`, `SAVETAP`, `PAGE`, `SLOT`, `LABELSLIST`](#pseudo-ops) and use special functions in [[Lua scripts|lua-scripting]].
+In this mode the compiler compiling program to virtual memory (as at MSX's WB-ASS2, ZX-Spectrum's GENS, ZEUS, ALASM etc). After this all you can use new pseudo-ops as [`SAVEBIN`, `SAVEHOB`, `SAVETRD`, `SAVETAP`, `PAGE`, `SLOT`, `LABELSLIST`](#pseudo-ops-aka-pseudo-instructions-directives-etc) and use special functions in [[Lua scripts|lua-scripting]].
 
 ```asm
         DEVICE ZXSPECTRUM128
@@ -628,7 +628,7 @@ If you want to see other devices you must write to us. See [Feedback](#feedback)
 
 #### Predefined defines
 
-SjASMPlus has predefined [defines](#po_define).
+SjASMPlus has predefined [defines](#define-id-replacement).
 
 - `_SJASMPLUS = 1`
 ```asm
@@ -725,7 +725,7 @@ An "assertion failed" error is issued if the expression evaluates to zero.
 ```
 
 ##### `BINARY <filename>[,offset[,length]]`  
-Synonym of [`INCBIN`](#po_incbin).
+Synonym of [`INCBIN`](#incbin-filenameoffsetlength).
 
 ##### `BLOCK <length>[,<fill byte>]`  
 Defines space. Has to be followed by the number of byte to reserve, optionally followed by the value to fill these bytes with.
@@ -746,17 +746,17 @@ Defines a byte or a string of bytes. Each value should be between `-129` and `25
 ```
 
 ##### `DB`  
-Synonym of [`BYTE`](#po_byte).
+Synonym of [`BYTE`](#byte-bytes).
 
 ##### `DC`  
-Same as [`BYTE`](#po_byte), but every last character of a string will have bit `7` set.
+Same as [`BYTE`](#byte-bytes), but every last character of a string will have bit `7` set.
 
 ```asm
         DC "kip" ; same as BYTE "ki",'p'|128
 ```
 
 ##### `DD`  
-Synonym of [`DWORD`](#po_dword).
+Synonym of [`DWORD`](#dword).
 
 ##### `DEFARRAY <id> <replacements>`  
 Array of `DEFINE`s
@@ -771,13 +771,13 @@ Array of `DEFINE`s
 ```
 
 ##### `DEPHASE`  
-Synonym of [`ENT`](#po_ent).
+Synonym of [`ENT`](#ent).
 
 ##### `DEFB`  
-Synonym of [`BYTE`](#po_byte).
+Synonym of [`BYTE`](#byte-bytes).
 
 ##### `DEFD`  
-Synonym of [`DWORD`](#po_dword).
+Synonym of [`DWORD`](#dword).
 
 ##### `DEFDEVICE <deviceid>`  
 Sorry, not available yet. If you want to see a new device in SjASMPlus, please
@@ -794,16 +794,16 @@ if the identifier was defined with `IFDEF` or `IFNDEF`.
 ```
 
 ##### `DEFM`  
-Synonym of [`BYTE`](#po_byte).
+Synonym of [`BYTE`](#byte-bytes).
 
 ##### `DEFS`  
-Synonym of [`BLOCK`](#po_block).
+Synonym of [`BLOCK`](#block-lengthfill-byte).
 
 ##### `DEFW`  
-Synonym of [`WORD`](#po_word).
+Synonym of [`WORD`](#word-words).
 
 ##### `DEVICE <deviceid>`  
-Enables [real device emulation mode](#s_realdevice) by it identifier.
+Enables [real device emulation mode](#real-device-emulation-mode) by it identifier.
 
 Predefined devices' identifiers list:
 
@@ -822,9 +822,9 @@ Predefined devices' identifiers list:
 
 ##### `DISP <address>`  
 Set the address in which the part of code should work.
-[`PHASE`](#po_phase) and [`TEXTAREA`](#po_textarea) are synonyms of `DISP`.
-[`ENT`](#po_ent) is restore current address. [`UNPHASE`](#po_unphase),
-[`DEPHASE`](#po_dephase) and [`ENDT`](#po_endt) are synonyms of [`ENT`](#po_ent)
+[`PHASE`](#phase) and [`TEXTAREA`](#textarea-address) are synonyms of `DISP`.
+[`ENT`](#ent) is restore current address. [`UNPHASE`](#unphase),
+[`DEPHASE`](#dephase) and [`ENDT`](#endt) are synonyms of [`ENT`](#ent)
 
 ```asm
     SCREEN EQU $4000
@@ -870,10 +870,10 @@ Keys `/D`, `/H` and `/A` set format of output of numbers:
 ```
 
 ##### `DM`  
-Synonym of [`BYTE`](#po_byte).
+Synonym of [`BYTE`](#byte-bytes).
 
 ##### `DS`  
-Synonym of [`BLOCK`](#po_block).
+Synonym of [`BLOCK`](#block-lengthfill-byte).
 
 ##### `DUP <count>`  
 `DUP` specifies the number of times to generate the statements inside the macro. `DUP` can be used in macros.
@@ -890,7 +890,7 @@ Synonym of [`BLOCK`](#po_block).
 ```
 
 ##### `DW`  
-Synonym of [`WORD`](#po_word).
+Synonym of [`WORD`](#word-words).
 
 ##### `DWORD`  
 Defines a so called doubleword. Values should be between `-2147483649` and `4294967296`.
@@ -901,7 +901,7 @@ Defines a so called doubleword. Values should be between `-2147483649` and `4294
 ```
 
 ##### `DZ`  
-Same as [`BYTE`](#po_byte), but an extra zero will be added at the end.
+Same as [`BYTE`](#byte-bytes), but an extra zero will be added at the end.
 
 ```asm
         DZ 1      ; same as BYTE 1,0
@@ -911,7 +911,8 @@ Same as [`BYTE`](#po_byte), but an extra zero will be added at the end.
 ##### `EMPTYTRD <filenameoftrdimage>`  
 *Useful only for ZX-Spectrum users*
 
-Create the empty TRD image for emulators of ZX-Spectrum. See example of [`SAVETRD`](#po_savetrd).
+Create the empty TRD image for emulators of ZX-Spectrum. See example of
+[`SAVETRD`](#savetrd-filenameoftrdimagefilename_in_trdosstartadresslengthofcode).
 
 ##### `ENCODING <encoding>`  
 *Useful only for non English users*
@@ -932,10 +933,10 @@ The assembler will stop at this point. The pseudo-op doesn't work in the beginni
 See [[Lua scripting|lua-scripting]].
 
 ##### `ENDMOD`  
-Synonym of [`ENDMODULE`](#po_endmodule).
+Synonym of [`ENDMODULE`](#endmodule).
 
 ##### `ENDMODULE`  
-To indicate the end of a module (see [`MODULE`](#po_module)), and use the previous module name.
+To indicate the end of a module (see [`MODULE`](#module-name)), and use the previous module name.
 
 ```asm
         MODULE M1
@@ -948,10 +949,10 @@ To indicate the end of a module (see [`MODULE`](#po_module)), and use the previo
 ```
 
 ##### `ENDT`  
-Synonym of [`ENT`](#po_ent).
+Synonym of [`ENT`](#ent).
 
 ##### `ENT`  
-Restore current address. See [`DISP`](#po_disp) for more information.
+Restore current address. See [`DISP`](#disp-address) for more information.
 
 ##### `EQU`  
 To give a label a value other than the current program counter. `=` can be used instead of `EQU`. The label should not already exist.
@@ -982,9 +983,11 @@ To give a label the value of the current map counter. Afterwards the map counter
     Kop3  # 6     ; Kop3=16
 
 ##### `FPOS <position>`  
-The `FPOS` directive makes it possible to set the file position to anywhere in the output file.
+The `FPOS` directive makes it possible to set the file position to anywhere
+in the output file.
 
-In combination with `[OUTPUT](#po_output) "<filename>",r` it is possible to update existing files.
+In combination with [`OUTPUT "<filename>",r`](#output-filenamemode) it is
+possible to update existing files.
 
 ```asm
     ; This example will result in a file with a length of one byte:
@@ -1036,12 +1039,12 @@ To include a file from a TRD image into the output file. The offset and length a
 ```
 
 ##### `INSERT <filename>[,offset[,length]]`  
-`INSERT` is a synonym of [`INCBIN`](#po_incbin). See above.
+`INSERT` is a synonym of [`INCBIN`](#incbin-filenameoffsetlength). See above.
 
 ##### `LABELSLIST <filename>`  
 *Useful only for ZX-Spectrum Emulator UNREALSPECCY.*
 
-*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
+*Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save labels list in the following format:
 
@@ -1057,7 +1060,7 @@ Save labels list in the following format:
 See [[Lua scripting|lua-scripting]].
 
 ##### `MAP <address>`  
-Set the map counter to the specified value. See [`FIELD`](#po_field) for an example.
+Set the map counter to the specified value. See [`FIELD`](#field) for an example.
 
 ```asm
         MAP 5
@@ -1150,23 +1153,25 @@ The following files are created:
     Bigfile.dat
 
 ##### `PAGE <number>`  
-*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
+*Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Set the current memory page to current slot.
 
 ```asm
         PAGE 7 ; set page 7
-        SAVEBIN "ram7.bin",$C000,$4000 ; save $4000 begin from $C000 of RAM to file
+
+        ; Save $4000 bytes beginning from $C000 of RAM to file
+        SAVEBIN "ram7.bin",$C000,$4000
 ```
 
 ##### `PHASE`  
-Synonym of [`DISP`](#po_disp).
+Synonym of [`DISP`](#disp-address).
 
 ##### `REPT <count>`  
-Synonym of [`DUP`](#po_dup).
+Synonym of [`DUP`](#dup-count).
 
 ##### `SAVEBIN <filename>,<startadress>,<lengthofcode>`  
-*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
+*Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save a block of RAM.
 
@@ -1177,7 +1182,7 @@ Save a block of RAM.
 ```
 
 ##### `SAVEHOB <filename>,<filename_in_trdos>,<startadress>,<lengthofcode>`  
-*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
+*Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save a block of RAM in [Hobeta format](http://speccy.info/Hobeta).
 
@@ -1192,7 +1197,7 @@ Save a block of RAM in [Hobeta format](http://speccy.info/Hobeta).
 ```
 
 ##### `SAVESNA <filename>,<startadressofprogram>`  
-*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
+*Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save a snapshot for ZX-Spectrum emulators.
 
@@ -1206,9 +1211,11 @@ Save a snapshot for ZX-Spectrum emulators.
 ```
 
 ##### `SAVETAP <filename>,<startadressofprogram>`  
-*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
+*Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
-Save a tape file for ZX-Spectrum emulators. Generated tape file supports ZX-Spectrum clones with extended RAM such as ATM Turbo 512, etc.
+Save a tape file for ZX-Spectrum emulators. Generated tape file supports
+ZX-Spectrum clones with extended RAM such as
+[ATM Turbo 512](http://speccy.info/ATM_Turbo) etc.
 
 ```asm
         DEVICE ZXSPECTRUM48
@@ -1220,7 +1227,7 @@ Save a tape file for ZX-Spectrum emulators. Generated tape file supports ZX-Spec
 ```
 
 ##### `SAVETRD <filenameoftrdimage>,<filename_in_trdos>,<startadress>,<lengthofcode>`  
-*Work only in real device emulation mode. See [`DEVICE`](#po_device).*
+*Work only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save a snapshot for ZX-Spectrum emulators.
 
@@ -1248,16 +1255,17 @@ Execute external program &lt;filename&gt; using optional command line &lt;parame
 ```
 
 ##### `SIZE <filesize in bytes>`  
-If the resulting file is less than the given length, as many bytes are added as necessary. See [`OUTPUT`](#po_output) for more.
+If the resulting file is less than the given length, as many bytes are added as necessary. See [`OUTPUT`](#output-filenamemode) for more.
 
 ```asm
         SIZE 32768       ; make sure the file will be 32K
 ```
 
 ##### `SLOT <number>`  
-*Works only in real device emulation mode. See [`DEVICE`](#po_device).*
+*Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
-Set current slot. Slots are defined by `MEMORYMAP` pseudo-op. Use pseudo-op [`PAGE`](#po_page) to change page in the current slot.
+Set current slot. Slots are defined by `MEMORYMAP` pseudo-op. Use pseudo-op
+[`PAGE`](#page-number) to change page in the current slot.
 
 ```asm
         DEVICE ZXSPECTRUM128
@@ -1271,10 +1279,10 @@ Set current slot. Slots are defined by `MEMORYMAP` pseudo-op. Use pseudo-op [`PA
 ```
 
 ##### `TEXTAREA <address>`  
-Synonym of [`DISP`](#po_disp).
+Synonym of [`DISP`](#disp-address).
 
 ##### `UNDEFINE <id>`  
-Removes an identifier defined by [`DEFINE`](#po_define)
+Removes an identifier defined by [`DEFINE`](#define-id-replacement)
 
 ```asm
         DEFINE Release 1
@@ -1301,7 +1309,7 @@ Removes an identifier defined by [`DEFINE`](#po_define)
 ```
 
 ##### `UNPHASE`  
-Synonym of [`ENT`](#po_ent).
+Synonym of [`ENT`](#ent).
 
 ##### `WORD <words>`  
 Defines a word. Values should be between `-32787` and `65536`.
@@ -1390,10 +1398,10 @@ You can create libraries of useful functions using `IFUSED` pseudo-op:
 The condition is true if the label was *not* used anywhere in the code.
 
 ##### `ELSE`  
-See [IF](#ca_if). If the condition is not true, the else-part is assembled.
+See [IF](#if-expression). If the condition is not true, the else-part is assembled.
 
 ##### `ENDIF`  
-Every [IF](#ca_if) should be followed by an `ENDIF`.
+Every [IF](#if-expression) should be followed by an `ENDIF`.
 
 ### Macros
 
