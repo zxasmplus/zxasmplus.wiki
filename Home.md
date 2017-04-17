@@ -111,26 +111,26 @@ Usage:
 
 Option flags as follows:
 
-      --help                   Help information
-      -i<path> or -I<path> or --inc=<path>
-                               Include path
-      --lst=<filename>         Save listing to <filename>
-      --lstlab                 Enable label table in listing
-      --sym=<filename>         Save symbols list to <filename>
-      --exp=<filename>         Save exports to <filename> (see EXPORT pseudo-op)
-      --raw=<filename>         Save all output to <filename> ignoring OUTPUT pseudo-ops
-      Note: use OUTPUT,LUA/ENDLUA and other pseudo-ops to control output
-     Logging:
-      --nologo                 Do not show startup message
-      --msg=error              Show only error messages
-      --msg=all                Show all messages (by default)
-      --fullpath               Show full path to error file
-     Other:
-      --reversepop             Enable reverse POP order (as in base SjASM version)
-      --dirbol                 Enable processing directives from the beginning of line
-      --nofakes                Disable fake instructions
-      --dos866                 Encode from Windows codepage to DOS 866 (Cyrillic)
-
+```--help                   Help information
+-i<path> or -I<path> or --inc=<path>
+                         Include path
+--lst=<filename>         Save listing to <filename>
+--lstlab                 Enable label table in listing
+--sym=<filename>         Save symbols list to <filename>
+--exp=<filename>         Save exports to <filename> (see EXPORT pseudo-op)
+--raw=<filename>         Save all output to <filename> ignoring OUTPUT pseudo-ops
+Note: use OUTPUT,LUA/ENDLUA and other pseudo-ops to control output
+Logging:
+--nologo                 Do not show startup message
+--msg=error              Show only error messages
+--msg=all                Show all messages (by default)
+--fullpath               Show full path to error file
+Other:
+--reversepop             Enable reverse POP order (as in base SjASM version)
+--dirbol                 Enable processing directives from the beginning of line
+--nofakes                Disable fake instructions
+--dos866                 Encode from Windows codepage to DOS 866 (Cyrillic)
+```
 ### Source file format
 
 Lines in the source file should have the following form:
