@@ -70,7 +70,7 @@ And big thanks to all people, who helped me in development of the compiler!
 
 ## Feedback
 
-Github repo: <https://github.com/mkoloberdin/sjasmplus>
+Github repo: <https://github.com/mkoloberdin/sjasmplus>  
 Bug reports: <https://github.com/mkoloberdin/sjasmplus/issues>
 
 E-Mail: my@aprisobal.by
