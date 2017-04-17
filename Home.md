@@ -14,7 +14,7 @@ It is based on SjASM source code by Sjoerd Mastijn (<http://xl2s.tk/>)
 
 -   Z80/R800 documented and undocumented opcodes support
 
--   Very fast compilation: millions of lines in a fraction of second on modern PCs
+-   Very fast compilation: millions of lines in seconds on modern PCs
 
 -   Code inlining through colon (`LD A,C:INC A:PUSH AF:IFDEF FX:LD A,D:ENDIF…`)
 
