@@ -1,22 +1,24 @@
-# Introduction
+# SjASMPlus Documentation
 
 ## License
 
-SjASMPlus licensed under BSD license.
+SjASMPlus is licensed under BSD license.
 
-## What is it?
+## About
 
-SjASMPlus is Z80 Assembly Language Cross Compiler. It is available for Linux/Unix/macOS and Windows systems. It is based on SjASM source code by Sjoerd Mastijn (<http://xl2s.tk>)
+SjASMPlus is Z80 Assembly Language Cross Compiler.
+It is available for Linux/Unix/macOS and Windows systems.
+It is based on SjASM source code by Sjoerd Mastijn (<http://xl2s.tk/>)
 
 ## Main Features
 
 -   Z80/R800 documented and undocumented opcodes support
 
--   Very fast compilation: 1 million lines by 2-3 seconds on modern computer
+-   Very fast compilation: millions of lines in a fraction of second on modern PCs
 
 -   Code inlining through colon (`LD A,C:INC A:PUSH AF:IFDEF FX:LD A,D:ENDIF…`)
 
--   Structures to define data structures in memory more easily (use STRUCT pseudo-op)
+-   Structures to define data structures in memory more easily (`STRUCT` pseudo-op)
 
 -   Conditional assembly
 
@@ -28,23 +30,23 @@ SjASMPlus is Z80 Assembly Language Cross Compiler. It is available for Linux/Uni
 
 -   Temporary labels
 
--   Special mode
+-   Special features for ZX-Spectrum computers, clones and emulators
 
 -   Defines and array of defines
 
--   Fake instructions as `LD HL,DE` (`LD H,D:LD L,E`) and more
+-   Fake instructions such as `LD HL,DE` (`LD H,D:LD L,E`) and more
 
 -   Source and binary file inclusion
 
--   Multiline block comments
+-   Multi-line C-style block comments
 
--   Multi file output and file updating
+-   Multi-file output and file updating
 
 ## Credits
 
-Special thanks to *Sjoerd Mastijn*, the author of SjASM.
+Special thanks to *[Sjoerd Mastijn](http://xl2s.tk/)*, the author of SjASM.
 
-*Aprisobal*- main programming, documentation, etc.
+*[Aprisobal](http://zx-pk.ru/members/30-aprisobal.html)*- main programming, documentation, etc.
 
 Thanks to:
 
@@ -68,7 +70,8 @@ And big thanks to all people, who helped me in development of the compiler!
 
 ## Feedback
 
-WWW: <http://sjasmplus.sourceforge.net>
+Github repo: <https://github.com/mkoloberdin/sjasmplus>
+Bug reports: <https://github.com/mkoloberdin/sjasmplus/issues>
 
 E-Mail: my@aprisobal.by
 
@@ -78,9 +81,11 @@ See [Change Log](https://github.com/mkoloberdin/sjasmplus/blob/master/ChangeLog.
 
 Old SjASMPlus 1.06 log was removed.
 
-# Where to get and how to use
+## Where to get and how to use
 
-## Packages
+### Packages
+
+**_This section is severely outdated_**
 
 You can grab last binaries and sources SourceForge project page: <http://sourceforge.net/projects/sjasmplus/>
 
@@ -98,7 +103,7 @@ DOS and FreeBSD versions has same files in their packages.
 
 MacOS X version you can compile using *XCode* package and included *Makefile*.
 
-## Command line
+### Command line
 
 Usage:
 
@@ -126,7 +131,7 @@ Option flags as follows:
       --nofakes                Disable fake instructions
       --dos866                 Encode from Windows codepage to DOS 866 (Cyrillic)
 
-## Source file format
+### Source file format
 
 Lines in the source file should have the following form:
 
@@ -150,9 +155,9 @@ Comments should start with `;` or `//`. Comment blocks start with `/*` and end w
      */ a,3
 ```
 
-# Labels
+### Labels
 
-## Labels
+#### Labels
 
 Labels are case-sensitive and may be of any reasonable length, that is: up to about 70 characters. Label definitions should start on the beginning of a line, but don't have to be followed by a colon ':'. Generally labels should start with a letter or a underscore ('\_'), the following characters may be chosen from letters, numbers and the following special symbols: '\_', '.', '!', '?', '\#' and '@'. Note that the '.' has special meaning, as it is used between module names, labels and local labels. The following are all legal and distinct labels:
 
@@ -165,7 +170,7 @@ Labels are case-sensitive and may be of any reasonable length, that is: up to ab
 
 It is possible to use mnemonics, pseudo-ops and register names as labels but it is not advised to do so. Also note that the identifiers defined with the DEFINE pseudo-op use another name space.
 
-## Local labels
+#### Local labels
 
 When there is a module definition (see module pseudo-op) all labels (except those starting with a '@') are local to that module. To use a label from outside the module use modulename.labelname, in this example: 'vdp.Cls' Labels starting with a '.' are also local to the previous non-local label.
 
@@ -193,7 +198,7 @@ When there is a module definition (see module pseudo-op) all labels (except thos
         BYTE 0
 ```
 
-## @-Labels
+#### @-Labels
 
 Labels starting with a '@' are not touched by the label processing and used 'as-is'. See 'SetScreen' in the previous example code.
 
@@ -209,7 +214,7 @@ Labels starting with a '@' are not touched by the label processing and used 'as-
     yyy.Local  ; xxx.yyy.Local
 ```
 
-## Temporary labels
+#### Temporary labels
 
 To keep the number of used labels reasonable it is possible to use numbers as labels. These labels can only be used as labels to jump to. To jump to these labels, use the number followed by an 'F' for forward branches or a 'B' for backward branches. Temporary labels should not be used within macro's.
 
@@ -224,9 +229,9 @@ To keep the number of used labels reasonable it is possible to use numbers as la
             DJNZ 2B
 ```
 
-# Constants, expressions and other features
+### Constants, expressions and other features
 
-## Numeric constants
+#### Numeric constants
 
 Numeric constants should always start with a digit or $, \# or %. The following formats are supported:
 
@@ -241,7 +246,7 @@ Numeric constants should always start with a digit or $, \# or %. The following 
     14q    octal
     14o    octal
 
-## Character and string constants
+#### Character and string constants
 
 Character constants are characters surrounded by single quotes. It is possible to use double quotes in some cases, but in general it is better to use single quotes. String constants are characters surrounded by double quotes. The following escape sequences are recognized:
 
@@ -269,7 +274,7 @@ Character constants are characters surrounded by single quotes. It is possible t
         LD A,'"'
         LD A,"'"
 
-## Expressions
+#### Expressions
 
 Expressions are evaluated in 32 bits in this version of SjASMPlus.
 
@@ -324,7 +329,7 @@ It is possible to use parenthesis '(' and ')' to override the precedence of the 
 
     ||    x||y     logical or
 
-## Assembly language
+#### Assembly language
 
 This version only accepts Z80 mnemonics. There are some additions to what I think is standard Z80:
 
@@ -368,7 +373,7 @@ This version only accepts Z80 mnemonics. There are some additions to what I thin
        ;or you can write  LD A,B:LD B,D:LD D,H
 ```
 
-## Fake instructions
+#### Fake instructions
 
 Of course the Z80 is only an 8 bit CPU, but sometimes `ld hl,de` would be nice. SjASMPlus now 'fakes' some instructions like that. This improves the readability of the source, but it might not be the fastest way to get the result. Also possibly some 'new' load instructions do affect the flags in ways you wouldn't expect. Anyway, here's the list:
 
@@ -578,7 +583,7 @@ Of course the Z80 is only an 8 bit CPU, but sometimes `ld hl,de` would be nice. 
 
 `ldi` increases the data pointer after the data access, so `LDI A,(HL)` is the same as `LD A,(HL):INC HL`. likewise, `LDD A,(DE)` is `LD A,(DE):DEC DE`.
 
-## Real device emulation mode
+#### Real device emulation mode
 
 To enable this mode you must use pseudo-op [`DEVICE`](#device).
 
@@ -621,7 +626,7 @@ Predefined devices:
 
 If you want to see other devices you must write to us. See [Feedback](#feedback) chapter.
 
-## Predefined defines
+#### Predefined defines
 
 SjASMPlus has predefined [defines](#po_define).
 
@@ -654,9 +659,9 @@ SjASMPlus has predefined [defines](#po_define).
 
 - `_WARNINGS = <number>` - Number of warnings.
 
-# Pseudo-ops (aka Pseudo-instructions, Directives etc)
+### Pseudo-ops (aka Pseudo-instructions, Directives etc)
 
-## Simple example of usage
+#### Simple example of usage
 
 ```asm
          .SOMEPSEUDOOP ; or
@@ -664,7 +669,7 @@ SjASMPlus has predefined [defines](#po_define).
          somepseudoop
 ```
 
-## Almost complete list
+#### Almost complete list
 
 `.<expression> <code>`  
 Repeat &lt;`code`&gt; &lt;`expression`&gt; times. Doesn't work in the beginning of line.
@@ -1306,7 +1311,7 @@ Defines a word. Values should be between `-32787` and `65536`.
         WORD 4,"HA"
 ```
 
-# Conditional assembly
+### Conditional assembly
 
 It may be useful to assemble or not a block of code based on a certain condition.
 
@@ -1390,7 +1395,7 @@ See [IF](#ca_if). If the condition is not true, the else-part is assembled.
 `ENDIF`  
 Every [IF](#ca_if) should be followed by an `ENDIF`.
 
-# Macros
+### Macros
 
 The MACRO pseudo-op defines a macro. It should be followed by the name of the macro, optionally followed by the parameters. The following lines will be stored as the macro-body until an ENDM pseudo-op is encountered. Macro's have to be defined before their use.
 
@@ -1465,13 +1470,12 @@ Angle brackets can be used when the arguments contain commas.
         DB "Kip!",3
 ```
 
-# Structures
+### Structures
 
-## What is it?
+Structures can be used to define data structures in memory more easily.
+The name of the structure is set to the total size of the structure.
 
-Structures can be used to define data structures in memory more easily. The name of the structure is set to the total size of the structure.
-
-## Using
+#### Using
 
 A structure definition starts with: `STRUCT
       <name>,[<initial offset>]` and ends with `ENDS`. Structure definitions are local to the current module, but, as with labels, '@' can be used to override this.
@@ -1482,7 +1486,7 @@ Lines between STRUCT and ENDS should have the following format:
 
 All fields are optional. Lines without label should start with whitespace.
 
-## Instructions
+#### Instructions
 
 Between the STRUCT and ENDS pseudo-instructions the following instructions can be used:
 
@@ -1507,16 +1511,19 @@ To align the offset. If the expression is omitted, 4 is assumed. ('\#\#' May be 
 &lt;structure name&gt; \[&lt;init values&gt;\]  
 It is possible to nest structures, and give new defaults for the BYTE and WORD members.
 
-## Examples
+#### Examples
 
+```asm
         STRUCT SCOLOR
     RED BYTE 4
     GREEN   BYTE 5
     BLUE    BYTE 6
         ENDS
+```
 
 This is identical to:
 
+```asm
     SCOLOR      EQU 3 ; lenght
     SCOLOR.RED  EQU 0 ; offset
     SCOLOR.GREEN    EQU 1 ; offset
@@ -1527,9 +1534,11 @@ This is identical to:
     Y   BYTE
     C   SCOLOR 0,0,0 ; use new default values
         ENDS
+```
 
 This is identical to:
 
+```asm
     SDOT        EQU 5 ; length
     SDOT.X      EQU 0 ; offset
     SDOT.Y      EQU 1 ; offset
@@ -1544,37 +1553,46 @@ This is identical to:
         ALIGN 2
     AD  WORD
         ENDS
+```
 
 This is identical to:
 
+```asm
     SPOS    EQU 10 ; length
     SPOS.X  EQU  4 ; offset
     SPOS.Y  EQU  6 ; offset
     SPOS.AD EQU  8 ; offset
+```
 
 When a structure is defined it is possible to declare labels with it
 
+```asm
     COLOR SCOLOR
+```
 
 This is identical to:
 
+```asm
     COLOR
     COLOR.RED   BYTE 4
     COLOR.GREEN BYTE 5
     COLOR.BLUE  BYTE 6
-
+```
 Note the default values.
 
 Or without label:
 
+```asm
     COLORTABLE
       SCOLOR 0,0,0
       SCOLOR 1,2,3
       SCOLOR ,2
       ; etc.
+```
 
 This is identical to:
 
+```asm
     COLORTABLE
       BYTE 0,0,0
       BYTE 1,2,3
@@ -1582,16 +1600,18 @@ This is identical to:
       ; etc.
 
     DOT1 SDOT 0,0, 0,0,0     ; or 0,0,0,0,0 or {0,0,{0,0,0}}
+```
 
-Only BYTE and WORD members can be initialised.
+Only `BYTE` and `WORD` members can be initialized.
 
 The resulting labels can be used as any other label:
 
+```asm
       ld b,(ix+SCOLOR.RED)
       ld a,(COLOR.GREEN)
       ld de,COLOR
       ; etc.
-
+```
 > **Warning**
 >
 > Do not use the offset labels in indirections like:
