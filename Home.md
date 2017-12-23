@@ -70,8 +70,9 @@ And big thanks to all people, who helped me in development of the compiler!
 
 ## Feedback
 
-Github repo: <https://github.com/mkoloberdin/sjasmplus>  
-Bug reports: <https://github.com/mkoloberdin/sjasmplus/issues>
+* Github repo: <https://github.com/mkoloberdin/sjasmplus>
+* Bug reports: <https://github.com/mkoloberdin/sjasmplus/issues>
+* Message board (Russian): <http://zx-pk.ru/threads/447-sjasmplus-z80-kross-assembler.html>
 
 ## What's new?
 
