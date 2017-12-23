@@ -50,21 +50,21 @@ Special thanks to *[Sjoerd Mastijn](http://xl2s.tk/)*, the author of SjASM.
 
 Thanks to:
 
--   *Kurles/HS/CPU* - additional programming;
+-   *[Kurles/HS/CPU](http://zx-pk.ru/members/52-kurles.html)* - additional programming;
 
--   *Krystian Wlosek &lt;kwlosek(at)gmail.com&gt;* - bug fix patches, Linux makefile;
+-   *Krystian Wlosek &lt;kwlosek@gmail.com&gt;* - bug fix patches, Linux makefile;
 
 -   *Ric Horne &lt;Ric.Hohne@eads-ts.com&gt;* - bug fix patches.
 
--   *breeze &lt;breeze@tut.by&gt;* - bug fix patches.
+-   *[breeze](http://zx-pk.ru/members/163-breeze.html) &lt;breeze@tut.by&gt;* - bug fix patches.
 
--   *psndcj &lt;psndcj.tbk@gmail.com&gt;* - bug reporting, beta-testing.
+-   *[psndcj](http://zx-pk.ru/members/198-psndcj.html) &lt;psndcj.tbk@gmail.com&gt;* - bug reporting, beta-testing.
 
--   *elfh &lt;elphecy@gmail.com&gt;* - bug reporting.
+-   *[elfh](http://zx-pk.ru/members/112-elfh.html) &lt;elphecy@gmail.com&gt;* - bug reporting.
 
--   *bugsy &lt;bugsy@ya.ru&gt;* - bug reporting.
+-   *[bugsy](http://zx-pk.ru/members/41-bugsy.html) &lt;bugsy@ya.ru&gt;* - bug reporting.
 
--   *skrju &lt;sq-@mail.ru&gt;* - bug reporting.
+-   *[skrju](http://zx-pk.ru/members/164-sq-skrju.html) &lt;sq-@mail.ru&gt;* - bug reporting.
 
 And big thanks to all people, who helped me in development of the compiler!
 
