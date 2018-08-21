@@ -118,6 +118,7 @@ Option flags as follows:
 --sym=<filename>         Save symbols list to <filename>
 --exp=<filename>         Save exports to <filename> (see EXPORT pseudo-op)
 --raw=<filename>         Save all output to <filename> ignoring OUTPUT pseudo-ops
+--output-dir=<directory> Write all output files to the specified directory
 Note: use OUTPUT,LUA/ENDLUA and other pseudo-ops to control output
 Logging:
 --nologo                 Do not show startup message
