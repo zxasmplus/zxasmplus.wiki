@@ -233,7 +233,7 @@ To keep the number of used labels reasonable it is possible to use numbers as la
 
 #### Numeric constants
 
-Numeric constants should always start with a digit or $, \# or %. The following formats are supported:
+Numeric constants should always start with a digit or `$`, `#` or `%`. The following formats are supported:
 
     12     decimal
     12d    decimal
@@ -278,9 +278,9 @@ Character constants are characters surrounded by single quotes. It is possible t
 
 Expressions are evaluated in 32 bits in this version of SjASMPlus.
 
-'$' represents the current program counter. '$$' represents the current page in the current slot in the [real device emulation mode](#real-device-emulation-mode).
+`$` represents the current program counter. `$$` represents the current page in the current slot in the [real device emulation mode](#real-device-emulation-mode).
 
-It is possible to use parenthesis '(' and ')' to override the precedence of the operators. The following operators may be used in expressions:
+It is possible to use parenthesis `(` and `)` to override the precedence of the operators. The following operators may be used in expressions:
 
     !     !x       logical not
     ~     ~x       complement
