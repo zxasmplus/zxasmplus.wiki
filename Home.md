@@ -159,7 +159,7 @@ Comments should start with `;` or `//`. Comment blocks start with `/*` and end w
 
 #### Labels
 
-Labels are case-sensitive and may be of any reasonable length, that is: up to about 70 characters. Label definitions should start on the beginning of a line, but don't have to be followed by a colon ':'. Generally labels should start with a letter or a underscore ('\_'), the following characters may be chosen from letters, numbers and the following special symbols: '\_', '.', '!', '?', '\#' and '@'. Note that the '.' has special meaning, as it is used between module names, labels and local labels. The following are all legal and distinct labels:
+Labels are case-sensitive and may be of any reasonable length, that is: up to about 70 characters. Label definitions should start on the beginning of a line, but don't have to be followed by a colon (`:`). Generally labels should start with a letter or an underscore (`_`), the following characters may be chosen from letters, numbers and the following special symbols: `_`, `.`, `!`, `?`, `#` and `@`. Note that the `.` has special meaning, as it is used between module names, labels and local labels. The following are all legal and distinct labels:
 
 ```asm
     Kip
@@ -168,11 +168,11 @@ Labels are case-sensitive and may be of any reasonable length, that is: up to ab
     MAIN.loop?
 ```
 
-It is possible to use mnemonics, pseudo-ops and register names as labels but it is not advised to do so. Also note that the identifiers defined with the DEFINE pseudo-op use another name space.
+It is possible to use mnemonics, pseudo-ops and register names as labels but it is not advisable to do so. Also note that the identifiers defined with the DEFINE pseudo-op use another name space.
 
 #### Local labels
 
-When there is a module definition (see module pseudo-op) all labels (except those starting with a '@') are local to that module. To use a label from outside the module use modulename.labelname, in this example: 'vdp.Cls' Labels starting with a '.' are also local to the previous non-local label.
+When there is a module definition (see module pseudo-op) all labels (except those starting with a `@`) are local to that module. To use a label from outside the module use `modulename.labelname`, in this example: `vdp.Cls` Labels starting with a `.` are also local to the previous non-local label.
 
 ```asm
     MODULE main
@@ -200,7 +200,7 @@ When there is a module definition (see module pseudo-op) all labels (except thos
 
 #### @-Labels
 
-Labels starting with a '@' are not touched by the label processing and used 'as-is'. See 'SetScreen' in the previous example code.
+Labels starting with a `@` are not touched by the label processing and used 'as-is'. See `SetScreen` in the previous example code.
 
 ```asm
         MODULE xxx
@@ -216,7 +216,7 @@ Labels starting with a '@' are not touched by the label processing and used 'as-
 
 #### Temporary labels
 
-To keep the number of used labels reasonable it is possible to use numbers as labels. These labels can only be used as labels to jump to. To jump to these labels, use the number followed by an 'F' for forward branches or a 'B' for backward branches. Temporary labels should not be used within macro's.
+To keep the number of used labels reasonable it is possible to use numbers as labels. These labels can only be used as labels to jump to. To jump to these labels, use the number followed by an `F` for forward branches or a `B` for backward branches. Temporary labels should not be used within macro's.
 
 ```asm
             ADD A,E
