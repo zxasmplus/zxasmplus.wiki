@@ -121,7 +121,7 @@ Option flags as follows:
 --output-dir=<directory> Write all output files to the specified directory
 Note: use OUTPUT,LUA/ENDLUA and other pseudo-ops to control output
 Logging:
---nologo                 Do not show startup message
+--nobanner               Do not show startup message
 --msg=error              Show only error messages
 --msg=all                Show all messages (by default)
 --fullpath               Show full path to error file
