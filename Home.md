@@ -130,7 +130,7 @@ Other:
 --reversepop             Enable reverse POP order (as in base SjASM version)
 --dirbol                 Enable processing directives from the beginning of line
 --nofakes                Disable fake instructions
---dos866                 Encode from Windows codepage to DOS 866 (Cyrillic)
+--dos866                 Convert from Windows CP1251 to DOS CP866 (Cyrillic)
 ```
 ### Source file format
 
