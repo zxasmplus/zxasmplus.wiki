@@ -116,9 +116,10 @@ Option flags as follows:
 --lst                    Save listing to <sourcefile1>.lst
 --lst=<filename>         Save listing to <filename>
 --lstlab                 Enable label table in listing
+--sym                    Save symbols list to <sourcefile1>.sym
 --sym=<filename>         Save symbols list to <filename>
 --exp=<filename>         Save exports to <filename> (see EXPORT pseudo-op)
---raw                    Enable generation of an *.out file for every source file
+--raw                    Save all output to <sourcefile1>.out
 --raw=<filename>         Save all output to <filename> ignoring OUTPUT pseudo-ops
 --output-dir=<directory> Write all output files to the specified directory
 Note: use OUTPUT,LUA/ENDLUA and other pseudo-ops to control output
