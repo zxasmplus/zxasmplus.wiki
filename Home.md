@@ -113,6 +113,7 @@ Option flags as follows:
 ```--help                   Help information
 -i<path> or -I<path> or --inc=<path>
                          Include path
+--lst                    Save listing to <sourcefile1>.lst
 --lst=<filename>         Save listing to <filename>
 --lstlab                 Enable label table in listing
 --sym=<filename>         Save symbols list to <filename>
