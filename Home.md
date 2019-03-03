@@ -912,12 +912,13 @@ Same as [`BYTE`](#byte-bytes), but an extra zero will be added at the end.
 Create the empty TRD image for emulators of ZX-Spectrum. See example of
 [`SAVETRD`](#savetrd-filenameoftrdimagefilename_in_trdosstartadresslengthofcode).
 
-##### `ENCODING <encoding>`  
+##### `ENCODING WIN|DOS`  
 *Useful only for non-English users (Cyrillic-encodings-specific)*
 
-Set the current encoding, i.e. if you set `DOS`, SjASMPlus will automatically
-convert strings from ANSI to DOS-866. Encoding may be `DOS`(DOS-866) or
-`WIN`(ANSI/Win-1251). Default is `WIN`.
+Директива, судя по всему, создана для пользователей Windows и подразумевает что исходники всегда в [кодировке 1251](https://ru.wikipedia.org/wiki/Windows-1251).
+Соответственно, параметр данной директивы относится к **желаемой** кодировке исходя их вышесказанного, т.е. `WIN` оставляет текст как есть, а `DOS` перекодирует Windows CP1251 -> [DOS CP866](https://ru.wikipedia.org/wiki/CP866).
+
+It appears that this directive was added for Russian Windows users, therefore it assumes that the source is always [ANSI CP1251](https://en.wikipedia.org/wiki/Windows-1251)-encoded and the directive's parameter refers to the **desired** encoding. So if you use `ENCODING DOS`, SjASMPlus will automatically convert strings from ANSI/Windows CP1251 to [DOS CP866](https://en.wikipedia.org/wiki/Code_page_866). `ENCODING WIN` has no effect. Default is `WIN`.
 
 ```asm
     ENCODING "WIN"
