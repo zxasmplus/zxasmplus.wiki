@@ -119,6 +119,10 @@ Option flags as follows:
 --sym                    Save symbols list to <sourcefile1>.sym
 --sym=<filename>         Save symbols list to <filename>
 --exp=<filename>         Save exports to <filename> (see EXPORT pseudo-op)
+--labels                 Save symbols(labels) list to <sourcefile1>.lab
+                           in format compatible with UnrealSpeccy emulator
+--labels=<filename>      Save symbols(labels) list to <filename>
+                           in format compatible with UnrealSpeccy emulator
 --raw                    Save all output to <sourcefile1>.out
 --raw=<filename>         Save all output to <filename> ignoring OUTPUT pseudo-ops
 --output-dir=<directory> Write all output files to the specified directory
