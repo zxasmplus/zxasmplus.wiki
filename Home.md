@@ -981,23 +981,6 @@ DRIE=3
     EXPORT DRIE
 ```
 
-##### `FIELD`  
-To give a label the value of the current map counter. Afterwards the map counter
-is increment by the given amount.  
-`#` may be used instead of `FIELD`. With map and field it is possible to create
-structure-like data structures. With `##` it is possible to align the map
-counter.
-
-```asm
-    MAP 8
-Label # 2     ; Label=8
-Kip   # 3     ; Kip=10
-Kop   #       ; Kop=13
-Kop2  # 1     ; Kop2=13
-     ##       ; align map address (align 4 is default)
-Kop3  # 6     ; Kop3=16
-```
-
 ##### `FPOS <position>`  
 The `FPOS` directive makes it possible to set the file position to anywhere
 in the output file.
@@ -1084,13 +1067,6 @@ NN:ADDRESS LABELNAME
 
 ##### `LUA [pass]`  
 See [[Lua scripting|lua-scripting]].
-
-##### `MAP <address>`  
-Set the map counter to the specified value. See [`FIELD`](#field) for an example.
-
-```asm
-    MAP 5
-```
 
 ##### `MEMORYMAP`  
 Not available yet.
