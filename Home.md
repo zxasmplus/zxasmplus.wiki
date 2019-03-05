@@ -622,8 +622,9 @@ Predefined devices:
 | Device Name | Description |
 | --- | --- |
 | `NONE` | Disable real device emulation mode. By default. |
-| `ZXSPECTRUM48` | Has 4 slots (0-3) with size 4000h, 4 pages (0-3) with size 4000h. Slot 3 (it from 0C000h) enables to current by default. |
-| `ZXSPECTRUM128` | Has 8 RAM pages (0-7) with size 4000h. |
+| `PLAIN` | Plain 64K memory, with no switchable pages. |
+| `ZXSPECTRUM48` | The same as `PLAIN` |
+| `ZXSPECTRUM128` | Has 8 RAM pages (0-7) with size 4000h. Has 4 slots (0-3) of size 4000h, 4 pages (0-3) of size 4000h. Slot 3 (located at 0C000h) set to current by default. |
 | `ZXSPECTRUM256` | Same as Russian clone Scorpion 256. Has 16 RAM pages (0-15) with size 4000h. |
 | `ZXSPECTRUM512` | Same as Russian clones ATM Turbo 512 and Pentagon 512. Has 32 RAM pages (0-31) with size 4000h. |
 | `ZXSPECTRUM1024` | Same as Russian clones ATM Turbo 2 and Pentagon 1024 SL. Has 64 RAM pages (0-63) with size 4000h. |
