@@ -86,7 +86,7 @@ Old SjASMPlus 1.06 log was removed.
 
 **_This section is severely outdated_**
 
-You can grab last binaries and sources SourceForge project page: <http://sourceforge.net/projects/sjasmplus/>
+The latest binaries and the source code are available at Github: <https://github.com/sjasmplus/sjasmplus>
 
 Win32 package has:
 
