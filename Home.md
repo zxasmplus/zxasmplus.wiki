@@ -2,7 +2,7 @@
 
 ## License
 
-SjASMPlus is licensed under BSD license.
+SjASMPlus is licensed under [zlib](/sjasmplus/sjasmplus/blob/master/LICENSE) license.
 
 ## About
 
