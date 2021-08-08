@@ -934,7 +934,7 @@ It appears that this directive was added for Russian Windows users, therefore it
     DB "тексттекст" ;will be вҐЄбввҐЄбв
 ```
 
-##### `END [EntryPoint]` 
+##### `END[ EntryPoint]` 
 The assembler will stop at this point. This pseudo-op doesn't work at the beginning of line (with or without the `--dirbol` option).
 
 The optional `EntryPoint` parameter may be used by `SAVESNA` and `SAVETAP` directives as the default entry point.
@@ -1212,7 +1212,7 @@ Save a block of RAM in [Hobeta format](http://speccy.info/Hobeta).
     SAVEHOB "ram2.$c","myfile2.C",$8000,$3000
 ```
 
-##### `SAVESNA <FileName>,[EntryPoint]`
+##### `SAVESNA <FileName>[,EntryPoint]`
 *Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save a snapshot for ZX-Spectrum emulators.
@@ -1228,7 +1228,7 @@ START  .... ; some code
                              ; The entry point address is START ($8000)
 ```
 
-##### `SAVETAP <FileName>,[EntryPoint]`
+##### `SAVETAP <FileName>[,EntryPoint]`
 *Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save a tape file for ZX-Spectrum emulators. Generated tape file supports
