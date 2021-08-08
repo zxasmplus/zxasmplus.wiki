@@ -934,9 +934,10 @@ It appears that this directive was added for Russian Windows users, therefore it
     DB "тексттекст" ;will be вҐЄбввҐЄбв
 ```
 
-##### `END`  
-The assembler will stop at this point. The pseudo-op doesn't work in the
-beginning of line(with and without key `--dirbol`).
+##### `END [EntryPoint]` 
+The assembler will stop at this point. This pseudo-op doesn't work at the beginning of line (with or without the `--dirbol` option).
+
+The optional `EntryPoint` parameter may be used by `SAVESNA` and `SAVETAP` directives as the default entry point.
 
 ##### `ENDLUA`  
 See [[Lua scripting|lua-scripting]].
@@ -1211,10 +1212,12 @@ Save a block of RAM in [Hobeta format](http://speccy.info/Hobeta).
     SAVEHOB "ram2.$c","myfile2.C",$8000,$3000
 ```
 
-##### `SAVESNA <filename>,<startadressofprogram>`  
+##### `SAVESNA <FileName>,[EntryPoint]`
 *Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save a snapshot for ZX-Spectrum emulators.
+
+The `EntryPoint` parameter is optional if it's defined by the [`END`](#end-entrypoint) directive.
 
 ```asm
     DEVICE ZXSPECTRUM128
@@ -1222,15 +1225,17 @@ Save a snapshot for ZX-Spectrum emulators.
 START  .... ; some code
     RET
     SAVESNA "game.sna",START ; Save snapshot to file game.sna
-                             ; Start address is START ($8000)
+                             ; The entry point address is START ($8000)
 ```
 
-##### `SAVETAP <filename>,<startadressofprogram>`  
+##### `SAVETAP <FileName>,[EntryPoint]`
 *Works only in real device emulation mode. See [`DEVICE`](#device-deviceid).*
 
 Save a tape file for ZX-Spectrum emulators. Generated tape file supports
 ZX-Spectrum clones with extended RAM such as
 [ATM Turbo 512](http://speccy.info/ATM_Turbo) etc.
+
+The `EntryPoint` parameter is optional if it's defined by the [`END`](#end-entrypoint) directive.
 
 ```asm
     DEVICE ZXSPECTRUM48
@@ -1238,7 +1243,7 @@ ZX-Spectrum clones with extended RAM such as
 START  .... ; some code
     RET
     SAVETAP "game.tap",START ; Save tape file to file game.tap
-                             ; Start address is START ($8000)
+                             ; The entry point address is START ($8000)
 ```
 
 ##### `SAVETRD <filenameoftrdimage>,<filename_in_trdos>,<startadress>,<lengthofcode>`  
